@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl">    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>بوابة طريقي - MYWAY</title>
-    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;700&family=Cairo:wght@200;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
     <style>
-        /* CSS الكود الأول - مع تحسينات الأداء */
         :root {
+            --maroon-dark: #4a0000;
             --maroon-dark: #4a0000;   
             --maroon-light: #800000;  
             --bg-beige: #f5f5dc;      
@@ -20,8 +24,13 @@
             --emerald: #065f46;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
+     * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Cairo', sans-serif !important; 
+}
         #gate-screen {
             position: fixed;
             top: 0; left: 0;
