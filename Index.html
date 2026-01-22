@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بوابة طريقي - MYWAY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;700&family=Cairo:wght@200;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS الكود الأول - مع تحسينات الأداء */
+        :root {
+            --maroon-dark: #4a0000;   
+            --maroon-light: #800000;  
+            --bg-beige: #f5f5dc;      
+            --gold-leaf: #d4af37;     
+            --burgundy: #630d0d; 
+            --ivory: #fffdf5; 
+            --dark-green: #064e3b; 
+            --gold: #c5a059; 
+            --light-gold: #ffecb3;
+            --emerald: #065f46;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        #gate-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon-light) 100%);
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            overflow: hidden;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            will-change: opacity, transform;
+        }
+
+        .gate-timer-container {
+            margin-top: 15px;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .ramadan-spark { position: absolute; pointer-events: none; will-change: transform; }
+        .s1 { content: '⭐'; color: #ffd700; animation: orbit 5s linear infinite; top: -10px; left: 50%; }
+        .s2 { content: '🌙'; color: #fff; animation: orbit 7s linear infinite reverse; top: -10px; left: 50%; }
+        .s3 { content: '✨'; color: #f0e68c; animation: orbit 4s linear infinite; top: 0; left: 50%; font-size: 0.7rem; }
+        .s4 { content: '⭐'; color: #c0c0c0; animation: orbit 6s linear infinite reverse; top: 5px; left: 50%; }
+        
+        .firework { 
+            position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%; 
+            animation: explode 2s ease-out infinite; opacity: 0; box-shadow: 0 0 10px white;
+            will-change: transform, opacity;
+        }
+
+        @keyframes explode {
+            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+            100% { transform: translate3d(0, -100px, 0) scale(0); opacity: 0; }
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(85px) rotate(0deg); opacity: 0.8; }
+            to { transform: rotate(360deg) translateX(85px) rotate(-360deg); opacity: 0.8; }
+        }
+
+        .gate-timer-title {
+            color: var(--maroon-dark);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .gate-timer {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        .gate-timer-box {
+            background: rgba(74, 0, 0, 0.05);
+            border: 1px solid var(--gold-leaf);
+            padding: 5px 8px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 50px;
+        }
+        .gate-timer-box .num {
+            display: block;
+            color: var(--maroon-light);
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+        }
+        .gate-timer-box .label {
+            color: #444;
+            font-size: 0.55rem;
+            font-weight: 600;
+        }
+
+        .divine-light {
+            position: absolute;
+            width: 100%; height: 100%;
+            background-image: radial-gradient(1.5px 1.5px at 100px 150px, var(--gold-leaf), transparent);
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .shrine-gateway {
+            position: relative;
+            z-index: 2;
+            width: 88%;
+            max-width: 400px; 
+            min-height: 560px;
+            background: var(--bg-beige);
+            border: 2px solid var(--gold-leaf);
+            border-radius: 200px 200px 40px 40px; 
+            padding: 30px 20px 25px 20px; 
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            animation: float 6s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            will-change: transform;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -15px, 0); }
+        }
+
+        .logo-container { width: 150px; height: 150px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+        .logo-container img { max-width: 100%; height: auto; filter: drop-shadow(0 0 2px var(--gold-leaf)); }
+        .middle-space { flex-grow: 1; display: flex; justify-content: center; align-items: center; min-height: 140px; width: 100%; }
+        .mosque-image { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15)); animation: fadeIn 2s ease-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .slogan { font-size: 0.8rem; color: var(--maroon-light); letter-spacing: 3px; margin-bottom: 10px; display: block; font-weight: 700; }
+        .enter-btn { background: var(--maroon-dark); color: var(--gold-leaf); border: 2px solid var(--gold-leaf); padding: 12px 0; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.3s ease; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); width: 60%; margin: 10px auto 0 auto; display: block; }
+        
+        #description { margin-top: 15px; font-size: 0.8rem; color: #444; }
+        .date-line { font-size: 0.85rem; color: var(--maroon-dark); font-weight: 700; margin-top: 10px; direction: rtl; }
+        .footer-info { position: absolute; bottom: 20px; z-index: 2; font-size: 0.7rem; color: var(--gold-leaf); font-weight: 600; letter-spacing: 1.5px; opacity: 0.9; }
+
+        /* CSS الكود الثاني */
+        #main-content { display: none; background-color: var(--ivory); min-height: 100vh; font-family: 'Cairo', sans-serif; overflow-x: hidden; padding-bottom: 80px; position: relative; }
+        .container { margin: 0 auto; padding: 15px; display: flex; flex-direction: column; align-items: center; } 
+        .ramadan-panel { width: 100%; max-width: 400px; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, var(--burgundy) 0%, #7e1616 100%); padding: 20px; border-radius: 30px; border: 1px solid var(--gold); }
+        .timer-boxes { display: flex; justify-content: center; gap: 8px; }
+        .time-box { flex: 1; background: rgba(255, 255, 255, 0.1); padding: 10px 2px; border-radius: 12px; border: 1px solid rgba(255, 215, 0, 0.3); }
+        .time-box .digit { display: block; color: var(--light-gold); font-size: 1.4rem; font-weight: 900; }
+        .time-box .text { color: #fff; font-size: 0.6rem; }
+
+        .random-btn { width: 100%; max-width: 400px; background: var(--ivory); color: var(--burgundy); border: 2px solid var(--gold); padding: 12px; border-radius: 15px; margin-bottom: 15px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        .radio-strip { background: var(--dark-green); width: 100%; max-width: 400px; padding: 10px 18px; border-radius: 50px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+        .radio-strip span { color: white; font-weight: 700; font-size: 0.8rem; }
+        .radio-strip a { color: var(--light-gold); text-decoration: none; font-size: 0.7rem; font-weight: 700; margin-right: 10px; border-bottom: 1px solid var(--gold); }
+        .play-btn { background: white; color: var(--dark-green); border: none; padding: 6px 15px; border-radius: 20px; cursor: pointer; font-weight: 900; font-size: 0.7rem; }
+        
+        .fiqh-container { width: 100%; max-width: 400px; background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); border-radius: 20px; padding: 15px; margin-bottom: 15px; border: 1.5px solid var(--gold); }
+        .fiqh-header { color: var(--light-gold); font-weight: 900; font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .fiqh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .fiqh-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--gold); color: white; padding: 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+
+        .progress-container { width: 100%; background: #e0e0e0; border-radius: 10px; height: 10px; margin: 10px 0; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.4s ease; }
+        .goal-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.95rem; }
+        .goal-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--burgundy); }
+
+        .gallery-container { width: 100%; max-width: 400px; height: 320px; position: relative; overflow: hidden; border-radius: 20px; border: 2px solid var(--gold); margin-bottom: 15px; touch-action: pan-y; }
+        .gallery-track { display: flex; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
+        .gallery-card { min-width: 100%; height: 100%; position: relative; }
+        .gallery-card img { width: 100%; height: 100%; object-fit: cover; }
+        .card-caption { position: absolute; bottom: 0; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.9) 30%); color: #efefef; padding: 20px 15px; text-align: center; font-size: 0.75rem; line-height: 1.6; font-weight: 600; }
+        .gallery-ctrl { position: absolute; top: 12px; left: 12px; z-index: 120; background: rgba(255,255,255,0.9); border: 1px solid var(--gold); width: 35px; height: 35px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--burgundy); }
+        
+        .topics-grid { width: 100%; max-width: 400px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+        .topic-ribbon { height: 60px; padding: 5px 10px; border-radius: 8px; color: white; font-weight: 600; font-size: 0.8rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.3; width: 100%; }
+        .rib-1 { background: #b45309; } .rib-2 { background: #1e40af; } .rib-3 { background: #065f46; } .rib-4 { background: #7f1d1d; }
+        
+        .back-btn { background: none; color: var(--burgundy); border: 1.5px solid var(--burgundy); padding: 10px 25px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.75rem; cursor: pointer; margin-top: 10px; }
+
+        .footer-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--burgundy); border-top: 1px solid var(--gold); height: 50px; display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        #footText { color: var(--light-gold); font-size: 0.8rem; font-weight: 700; transition: opacity 0.5s; text-align: center; padding: 0 10px; }
+        
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:2000; align-items:center; justify-content:center; padding:15px; }
+        .modal-content { background:var(--ivory); width:100%; max-width:420px; max-height: 85vh; border-radius:25px; padding:25px; position:relative; overflow-y: auto; border: 2px solid var(--gold); -webkit-overflow-scrolling: touch; }
+        .m-section { margin-bottom: 12px; padding: 12px; background: #f9f6e5; border-right: 4px solid var(--gold); border-radius: 6px; font-size: 1rem; line-height: 1.7; color: #222; font-weight: 600; text-align: justify; }
+        .m-highlight { color: var(--burgundy); font-weight: 700; display: block; margin-bottom: 5px; border-bottom: 1.5px solid var(--gold); width: fit-content; font-size: 1.05rem; }
+        
+        .bottom-close-btn { background: var(--burgundy); color: var(--light-gold); border: 1px solid var(--gold); padding: 12px 30px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.8rem; cursor: pointer; margin: 20px auto 10px auto; display: block; }
+        
+        #copy-toast { visibility: hidden; min-width: 200px; background-color: var(--dark-green); color: #fff; text-align: center; border-radius: 50px; padding: 12px; position: fixed; z-index: 3000; bottom: 80px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; font-weight: 600; }
+        #copy-toast.show { visibility: visible; animation: fadeInOut 2s; }
+        @keyframes fadeInOut { 0% { opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+        #searchDua { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--gold); margin-bottom: 15px; font-family: 'Cairo'; font-size: 0.85rem; outline: none; }
+
+        /* تنسيق طبقة المسبحة/الميزان */
+        #dynamic-layer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; background: #000; }
+        .layer-close { position: absolute; top: 15px; right: 15px; z-index: 10001; background: var(--gold); color: #000; border: none; padding: 8px 18px; border-radius: 20px; font-weight: 900; font-family: 'Cairo'; font-size: 0.8rem; }
+        #dynamic-frame { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <div id="gate-screen">
+        <div class="divine-light"></div>
+        <div class="shrine-gateway">
+            <div class="top-section">
+                <div class="logo-container"><img src="Logo.png" alt="MYWAY Logo" loading="eager"></div>
+            </div>
+            <div class="middle-space"><img src="mosque.png" alt="Mosque" class="mosque-image" loading="eager"></div>
+            <div class="bottom-section">
+                <span class="slogan" id="slogan-text">ISLAM IS MY WAY</span>
+                <button class="enter-btn" id="btn-text" onclick="enterSite()">دخول البوابة</button>
+                <p id="description">بوابتك الرقمية نحو السكينة والمعرفة</p>
+                <div id="gate-date" class="date-line">جاري تحميل التاريخ...</div>
+                
+                <div class="gate-timer-container">
+                    <div class="ramadan-spark s1">⭐</div>
+                    <div class="ramadan-spark s2">🌙</div>
+                    <div class="ramadan-spark s3">✨</div>
+                    <div class="ramadan-spark s4">🌙</div>
+                    <div class="firework" style="left:20%; animation-delay: 0s;"></div>
+                    <div class="firework" style="left:80%; animation-delay: 1s;"></div>
+                    
+                    <span class="gate-timer-title">العد التنازلي لشهر رمضان المبارك</span>
+                    <div class="gate-timer">
+                        <div class="gate-timer-box"><span class="num" id="gd">00</span><span class="label">يوم</span></div>
+                        <div class="gate-timer-box"><span class="num" id="gh">00</span><span class="label">ساعة</span></div>
+                        <div class="gate-timer-box"><span class="num" id="gm">00</span><span class="label">دقيقة</span></div>
+                        <div class="gate-timer-box"><span class="num" id="gs">00</span><span class="label">ثانية</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-info">© 2026 MYWAY ARCHITECTURE</div>
+    </div>
+
+    <div id="main-content">
+        <div class="container">
+            <div class="ramadan-panel">
+                <span id="ram-panel-title" style="color:var(--light-gold); font-weight:700; margin-bottom:10px; display:block;">اقترب خير الشهور ١٤٤٧</span>
+                <div class="timer-boxes">
+                    <div class="time-box"><span class="digit" id="d">00</span><span class="text" id="lbl-d">يوم</span></div>
+                    <div class="time-box"><span class="digit" id="h">00</span><span class="text" id="lbl-h">ساعة</span></div>
+                    <div class="time-box"><span class="digit" id="m">00</span><span class="text" id="lbl-m">دقيقة</span></div>
+                    <div class="time-box"><span class="digit" id="s">00</span><span class="text" id="lbl-s">ثانية</span></div>
+                </div>
+            </div>
+
+            <button class="random-btn" onclick="showRandomDua()">
+                <span>✨</span> بشائر اليوم (دعاء عشوائي) <span>✨</span>
+            </button>
+
+            <div class="radio-strip">
+                <div style="display: flex; align-items: center;">
+                    <span id="radio-label">إذاعة القرآن الكريم</span>
+                    <a href="https://www.mp3quran.net/ar" target="_blank">موقع القرآن</a>
+                </div>
+                <button id="radio-btn-play" class="play-btn" onclick="toggle()">تشغيل</button>
+            </div>
+
+            <div class="fiqh-container">
+                <div class="fiqh-header">
+                    <span>🕌</span>
+                    <span>مدرسة الصيام (أحكام وفقه)</span>
+                    <span>🌙</span>
+                </div>
+                <div class="fiqh-grid">
+                    <button class="fiqh-btn" onclick="openModal('fiqh1')">أركان الصيام 📜</button>
+                    <button class="fiqh-btn" onclick="openModal('fiqh2')">مبطلات الصوم ⚠️</button>
+                    <button class="fiqh-btn" onclick="openModal('fiqh3')">سنن الصيام ✨</button>
+                    <button class="fiqh-btn" onclick="openModal('fiqh4')">آداب الصائم 💎</button>
+                </div>
+            </div>
+
+            <div class="random-btn" onclick="openGoalsModal()" style="background: var(--burgundy); color: white; border: 1px solid var(--gold);">
+                🗓️ معسكر التأهيل لرمضان (شعبان)
+            </div>
+
+            <div class="gallery-container" id="gallery">
+                <div class="gallery-ctrl" id="galCtrl" onclick="toggleAuto()">⏸</div>
+                <div class="gallery-track" id="track">
+                    <div class="gallery-card"><img src="1.jpg" loading="lazy"><div class="card-caption">عن <b>أسامة بن زيد</b> قال: قلتُ: يا رسولَ اللهِ، لم أرَك تصومُ من شهرٍ ما تصومُ <b>شعبانَ</b>، قال: «ذاك شهرٌ يغفَلُ النَّاسُ عنه، وهو شهرٌ <i>تُرفعُ فيه الأعمالُ إلى ربِّ العالمين</i>، وأُحِبُّ أن يُرفعَ عملي وأنا صائمٌ»</div></div>
+                    <div class="gallery-card"><img src="2.jpg" loading="lazy"><div class="card-caption">عن <b>عثمان بن عفان</b> رضي الله عنه قال: قال رسول الله <u>ﷺ</u>: «<b>خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ</b>» رواه البخاري. فاللهم اجعل <i>القرآن ربيع قلوبنا</i>.</div></div>
+                    <div class="gallery-card"><img src="3.jpg" loading="lazy"><div class="card-caption">عن <b>أبي هريرة</b> رضي الله عنه قال: قال رسول الله <u>ﷺ</u>: «<b>مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا</b> غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ» متفق عليه.</div></div>
+                    <div class="gallery-card"><img src="4.jpg" loading="lazy"><div class="card-caption">عن <b>عائشة</b> رضي الله عنها قالت: قال رسول الله <u>ﷺ</u>: «<b>أَحَبُّ الأَعْمَالِ إِلَى اللهِ أَدْوَمُهَا وَإِنْ قلَّ</b>» متفق عليه. <i>فقليلٌ من العمل</i> تداوم عليه خير.</div></div>
+                    <div class="gallery-card"><img src="5.jpg" loading="lazy"><div class="card-caption">عن <b>أنس بن مالك</b> رضي الله عنه قال: قال النبي <u>ﷺ</u>: «<b>تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً</b>» متفق عليه. فلا تحرموا أنفسكم من هذه <i>البركة</i>.</div></div>
+                    <div class="gallery-card"><img src="6.jpg" loading="lazy"><div class="card-caption">عن <b>عمر بن الخطاب</b> رضي الله عنه قال: سمعت رسول الله <u>ﷺ</u> يقول: «<b>إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</b>، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى» متفق عليه.</div></div>
+                    <div class="gallery-card"><img src="7.jpg" loading="lazy"><div class="card-caption">عن <b>أبي هريرة</b> رضي الله عنه قال <u>ﷺ</u>: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ: <b>سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ</b>»</div></div>
+                    <div class="gallery-card"><img src="8.jpg" loading="lazy"><div class="card-caption">عن <b>عبدالله بن عمرو</b> قال: قال رسول الله <u>ﷺ</u>: «يُقَالُ لِصَاحِبِ الْقُرْآنِ: <b>اقْرَأْ وَارْتَقِ وَرَتِّلْ</b>، فَإِنَّ مَنْ زَنْزِلَتَكَ عند <i>آخِرِ آيَةٍ تَقْرَؤُهَا</i>»</div></div>
+                    <div class="gallery-card"><img src="10.jpg" loading="lazy"><div class="card-caption">عن <b>طلحة بن عبيد الله</b> أنَّ النَّبيَّ صلَّى اللَّهُ علَيهِ وسلَّمَ كانَ إذا رَأى الهلالَ قالَ: «<b>اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالإِيمَانِ، وَالسَّلامَةِ وَالإِسْلامِ، رَبِّي وَرَبُّكَ اللَّهُ</b>»</div></div>
+                    <div class="gallery-card"><img src="11.jpg" loading="lazy"><div class="card-caption">عن <b>أبي هريرة</b> رضي الله عنه أن رسول الله <u>ﷺ</u> قال: «إِذَا جَاءَ <b>رَمَضَانُ</b> فُتِّحَتْ أَبْوَابُ <b>الْجَنَّةِ</b>، وَغُلِّقَتْ أَبْوَابُ <b>النَّارِ</b>» متفق عليه.</div></div>
+                </div>
+            </div>
+
+            <div class="topics-grid">
+                <button id="rib-txt-1" class="topic-ribbon rib-1" onclick="openModal('topic1')">أسرار شهر شعبان 📖</button>
+                <button id="rib-txt-2" class="topic-ribbon rib-2" onclick="openModal('topic2')">هل جهزت لرمضان؟ 🌙</button>
+                <button id="rib-txt-3" class="topic-ribbon rib-3" onclick="openModal('topic3')">خطة ختم القرآن ✨</button>
+                <button id="rib-txt-4" class="topic-ribbon rib-4" onclick="openModal('topic4')">جوامع الدعاء من الكتاب والسنة 🤲</button>
+                <button class="topic-ribbon" style="background: #0f172a; border: 1px solid var(--gold); color: var(--light-gold); font-weight: 700; grid-column: span 2;" onclick="openDynamicLayer('index5.html')">📿 الدردشة والمسبحة </button>
+                <button class="topic-ribbon" style="background: #000; border: 1px solid var(--gold); color: white; font-weight: 700; grid-column: span 2;" onclick="openDynamicLayer('mizan.html')">⚖️ ميزان الأعمال الدقيق (ملاذ الليل)</button>
+            </div>
+
+            <button class="back-btn" onclick="backToGate()">العودة للواجهة</button>
+        </div>
+
+        <div class="footer-bar"><div id="footText">«لَا يَزَالُ لِسَانُكَ رَطْبًا مِنْ ذِكْرِ اللهِ»</div></div>
+
+        <div id="infoModal" class="modal"><div class="modal-content"><span onclick="closeModal()" style="position:absolute; top:10px; left:15px; font-size:25px; cursor:pointer; color:var(--burgundy);">&times;</span><h2 id="mTitle" style="color:var(--burgundy); border-bottom:1px solid var(--gold); padding-bottom:10px; font-size: 1.1rem; text-align: center; font-weight: 900;"></h2><div id="mBody" style="margin-top:15px;"></div><button class="bottom-close-btn" onclick="closeModal()">إغلاق المقال</button></div></div>
+        
+        <div id="copy-toast">تم نسخ الدعاء بنجاح</div>
+        
+        <audio id="audioSrc" src="https://s34.radiolize.com/radio/8050/radio.mp3" preload="none"></audio>
+    </div>
+
+    <div id="dynamic-layer">
+        <button class="layer-close" onclick="closeDynamicLayer()">🏠 عودة للموقع</button>
+        <iframe id="dynamic-frame" src=""></iframe>
+    </div>
+
+    <script>
+        const targetDate = new Date('2026-02-18T00:00:00+03:00').getTime();
+
+        function updateHijriDate() {
+            const date = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', calendar: 'islamic-uma' };
+            const hijriDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-uma', options).format(date);
+            document.getElementById('gate-date').innerText = hijriDate;
+        }
+
+        function updateTimers() {
+            const diff = targetDate - new Date().getTime();
+            if (diff > 0) {
+                const d = Math.floor(diff / 864e5);
+                const h = Math.floor((diff % 864e5) / 36e5);
+                const m = Math.floor((diff % 36e5) / 6e4);
+                const s = Math.floor((diff % 6e4) / 1000);
+
+                const ids = ['gd', 'd', 'gh', 'h', 'gm', 'm', 'gs', 's'];
+                const values = [d, d, h, h, m, m, s, s];
+                
+                ids.forEach((id, index) => {
+                    const el = document.getElementById(id);
+                    if(el) el.innerText = values[index].toString().padStart(2, '0');
+                });
+            }
+        }
+        
+        updateHijriDate();
+        setInterval(updateTimers, 1000);
+        updateTimers();
+
+        function enterSite() {
+            const gate = document.getElementById('gate-screen');
+            gate.style.opacity = "0";
+            gate.style.transform = "scale(1.1)";
+            setTimeout(() => {
+                gate.style.display = "none";
+                document.getElementById('main-content').style.display = "block";
+                startMainSystems();
+            }, 800);
+        }
+
+        function backToGate() {
+            document.getElementById('main-content').style.display = "none";
+            const gate = document.getElementById('gate-screen');
+            gate.style.display = "flex";
+            setTimeout(() => {
+                gate.style.opacity = "1";
+                gate.style.transform = "scale(1)";
+            }, 50);
+        }
+
+        // وظيفة الاستدعاء الجديدة
+        function openDynamicLayer(page) {
+            document.getElementById('dynamic-frame').src = page;
+            document.getElementById('dynamic-layer').style.display = 'block';
+        }
+        function closeDynamicLayer() {
+            document.getElementById('dynamic-layer').style.display = 'none';
+            document.getElementById('dynamic-frame').src = '';
+        }
+
+        function startMainSystems() {
+            const track = document.getElementById('track');
+            if(!track) return;
+            let startX = 0, currentIdx = 0, isDragging = false, isAuto = true;
+            const updatePos = () => { track.style.transform = `translate3d(${currentIdx * 100}%, 0, 0)`; };
+            
+            window.toggleAuto = function() {
+                const btn = document.getElementById('galCtrl');
+                if (isAuto) { clearInterval(autoPlay); btn.innerText = "▶"; isAuto = false; }
+                else { autoPlay = setInterval(moveNext, 5000); btn.innerText = "⏸"; isAuto = true; }
+            };
+
+            track.parentNode.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDragging = true; }, {passive: true});
+            track.parentNode.addEventListener('touchmove', e => {
+                if (!isDragging) return;
+                const diff = startX - e.touches[0].clientX;
+                if (Math.abs(diff) > 60) {
+                    if (diff < 0 && currentIdx < 9) currentIdx++; else if (diff > 0 && currentIdx > 0) currentIdx--;
+                    updatePos(); isDragging = false;
+                }
+            }, {passive: true});
+
+            const moveNext = () => { currentIdx = (currentIdx + 1) % 10; updatePos(); };
+            let autoPlay = setInterval(moveNext, 5000);
+
+            const athkar = ["«لَا يَزَالُ لِسَانُكَ رَطْبًا مِنْ ذِكْرِ اللهِ»", "«أَحَبُّ الْكَلامِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ..»", "«مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا»"];
+            let aIdx = 0;
+            setInterval(() => {
+                const el = document.getElementById('footText');
+                if(el){
+                    el.style.opacity = 0;
+                    setTimeout(() => { aIdx = (aIdx + 1) % athkar.length; el.innerText = athkar[aIdx]; el.style.opacity = 1; }, 500);
+                }
+            }, 5000);
+        }
+
+        function toggle() { const a = document.getElementById('audioSrc'); a.paused ? a.play() : a.pause(); }
+
+        function copyText(el) {
+            const text = el.innerText.replace(/[\n\r]+/g, ' ').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById("copy-toast");
+                toast.className = "show";
+                setTimeout(() => { toast.className = ""; }, 2000);
+            });
+        }
+
+        function filterDua() {
+            const input = document.getElementById('searchDua').value.toLowerCase();
+            const sections = document.querySelectorAll('#mBody .m-section');
+            sections.forEach(sec => {
+                const text = sec.innerText.toLowerCase();
+                sec.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+
+        function showRandomDua() {
+            const duas = [
+                "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.",
+                "يا مقلب القلوب ثبت قلبي على دينك.",
+                "اللهم إنك عفو كريم تحب العفو فاعفُ عني.",
+                "اللهم آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",
+                "سبحان الله وبحمده، سبحان الله العظيم.",
+                "لا إله إلا أنت سبحانك إني كنت من الظالمين.",
+                "اللهم صل وسلم وبارك على نبينا محمد."
+            ];
+            const randomDua = duas[Math.floor(Math.random() * duas.length)];
+            document.getElementById('mTitle').innerText = "بشائر اليوم ✨";
+            document.getElementById('mBody').innerHTML = `<div class="m-section" onclick="copyText(this)" style="text-align:center; padding:30px; font-size:1.2rem; color:var(--burgundy); border-right:none; border:1px dashed var(--gold);">"${randomDua}"<br><br><small style="color:var(--dark-green); font-size:0.7rem;">(اضغط على النص لنسخه)</small></div>`;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function openGoalsModal() {
+            document.getElementById('mTitle').innerHTML = '🗓️ معسكر التأهيل لرمضان (شعبان) <span id="goalPerc">0%</span>';
+            document.getElementById('mBody').innerHTML = `
+                <div class="progress-container"><div id="goalBar" class="progress-fill"></div></div>
+                <div class="goal-item"><input type="checkbox" id="g1" onchange="saveGoal()"> <span>🔳 صيام يوم من شعبان اليوم</span></div>
+                <div class="goal-item"><input type="checkbox" id="g2" onchange="saveGoal()"> <span>🔳 قراءة ورد القرآن اليومي</span></div>
+                <div class="goal-item"><input type="checkbox" id="g3" onchange="saveGoal()"> <span>🔳 المحافظة على السنن الرواتب</span></div>
+                <div class="goal-item"><input type="checkbox" id="g4" onchange="saveGoal()"> <span>🔳 أذكار الصباح والمساء</span></div>
+            `;
+            loadGoals();
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function saveGoal() {
+            const goals = { g1: document.getElementById('g1').checked, g2: document.getElementById('g2').checked, g3: document.getElementById('g3').checked, g4: document.getElementById('g4').checked };
+            localStorage.setItem('ramadanGoals', JSON.stringify(goals));
+            updateGoalProgress();
+        }
+
+        function loadGoals() {
+            const goals = JSON.parse(localStorage.getItem('ramadanGoals')) || {};
+            ['g1', 'g2', 'g3', 'g4'].forEach(id => { if(goals[id]) document.getElementById(id).checked = true; });
+            updateGoalProgress();
+        }
+
+        function updateGoalProgress() {
+            const checks = ['g1', 'g2', 'g3', 'g4'].map(id => document.getElementById(id) ? document.getElementById(id).checked : false);
+            const completed = checks.filter(c => c).length;
+            const percentage = completed * 25;
+            if(document.getElementById('goalBar')){
+                document.getElementById('goalBar').style.width = percentage + '%';
+                document.getElementById('goalPerc').innerText = percentage + '%';
+            }
+        }
+
+        function openModal(id) { 
+            const content = {
+                topic1: { title: "أسرار شهر شعبان بالتفصيل", body: `<div class="m-section"><span class="m-highlight">لماذا سمي شعبان بهذا الاسم؟</span> سُمي بذلك لأن العرب كانت تتشعب فيه طلباً للماء، وقيل لتشعبهم في الغارات بعد خروج شهر رجب الحرام.</div>
+                <div class="m-section"><span class="m-highlight">الصيام في شعبان:</span> كان النبي ﷺ يكثر الصيام فيه، وهو شهر تُرفع فيه الأعمال إلى رب العالمين، فأحب ﷺ أن يُرفع عمله وهو صائم.</div>
+                <div class="m-section"><span class="m-highlight">فضل العبادة في وقت الغفلة:</span> يقع بين رجب ورمضان فيغفل الناس عنه، والعبادة في وقت الغفلة أشق على النفس وأخلص لله ولها أجر عظيم.</div>
+                <div class="m-section"><span class="m-highlight">قضاء الفريضة وصيام التطوع:</span> هو الفرصة الأخيرة للقضاء لمن فاته أيام من رمضان الماضي، لقول عائشة رضي الله عنها: «كان يكون علي الصوم من رمضان فما أستطيع أن أقضي إلا في شعبان».</div>
+                <div class="m-section"><span class="m-highlight">الصيام في آخر شعبان:</span> نهى النبي ﷺ عن صيام "يوم الشك" (آخر يوم أو يومين قبل رمضان) لقوله: «لا تقدموا رمضان بصوم يوم ولا يومين إلا رجل كان يصوم صوماً فليصمه».</div>
+                <div class="m-section"><span class="m-highlight">3 أحوال للصيام في آخر شعبان:</span><br>1. من له عادة كإثنين وخميس: يجوز له الصيام.<br>2. من عليه قضاء فريضة: يجب عليه الصيام ليبرئ ذمته قبل دخول رمضان.<br>3. من صام بنية الاحتياط لرمضان: فهذا منهي عنه شرعاً.</div>
+                <div class="m-section"><span class="m-highlight">لماذا يُكره الصيام قبل رمضان مباشرة؟</span> للفصل بين الفرض والنفل، ولئلا يزداد في صيام رمضان ما ليس منه، وليستقبل المسلم رمضان بقوة ونشاط وشوق للعبادة.</div>` },
+                topic2: { title: "الاستعداد الشامل لرمضان 🌙", body: `<div class="m-section"><span class="m-highlight">1. الاستعداد الإيماني (التخلية والتحلية):</span> ابدأ بتصفية القلب من الشحناء والخصومة، وجدد التوبة الصادقة من جميع الذنوب لتدخل الشهر بقلب أبيض مستعد لاستقبال النفحات.</div>
+                <div class="m-section"><span class="m-highlight">2. الاستعداد العلمي (فقه الصيام):</span> خصص وقتاً لقراءة أحكام الصيام، ومبطلاته، وسننه. المعرفة تزيد من خشوع العبادة وتضمن صحتها، وتجنبك الوقوع في أخطاء شائعة.</div>
+                <div class="m-section"><span class="m-highlight">3. تهيئة الجسد (تنظيم النوم):</span> حاول تدريجياً تقديم موعد الاستيقاظ ليقترب من وقت السحر، وقلل من استهلاك الكافيين والمنبهات لتجنب الصداع في الأيام الأولى من رمضان.</div>
+                <div class="m-section"><span class="m-highlight">4. جرد الأهداف (خطة العبادة):</span> لا تدخل الشهر بعشوائية. حدد كم ختمة للقرآن؟ ما هي الأذكار التي ستواظب عليها؟ كم مبلغ الصدقة اليومي؟ كتابة الأهداف تزيد من فرص تحقيقها.</div>
+                <div class="m-section"><span class="m-highlight">5. الاستعداد المالي والمنزلي:</span> حاول إنهاء شراء المستلزمات الأساسية قبل دخول رمضان، لتتفرغ تماماً للعبادة ولا تضيع الساعات الفاضلة في الأسواق والزحام.</div>
+                <div class="m-section"><span class="m-highlight">6. سلاح الدعاء:</span> أكثر من دعاء النبي ﷺ: «اللهم سلمنا لرمضان، وسلم رمضان لنا، وتسلمه منا متقبلاً». فالتوفيق للعبادة هو محض فضل من الله.</div>` },
+                topic3: { title: "خطة ختم القرآن في رمضان ✨", body: `<div class="m-section"><span class="m-highlight">طريقة الختمة الواحدة (يسيرة جداً):</span> تقرأ 4 صفحات فقط بعد كل صلاة مكتوبة. المجموع 20 صفحة (جزء واحد) يومياً، وبذلك تختم القرآن كاملاً في 30 يوماً.</div>
+                <div class="m-section"><span class="m-highlight">طريقة الختمتين (للمجتهدين):</span> تقرأ 4 صفحات قبل كل صلاة و4 صفحات بعدها. المجموع 40 صفحة (جزئين) يومياً، وبذلك تختم القرآن مرتين في الشهر.</div>
+                <div class="m-section"><span class="m-highlight">خطة الختمة في 15 يوماً:</span> تقرأ جزئين يومياً، جزءاً في الصباح (بعد الفجر) وجزءاً في المساء (بين العصر والمغرب أو بعد التراويح).</div>
+                <div class="m-section"><span class="m-highlight">الختمة في العشر الأواخر (المكثفة):</span> إذا أردت ختمة خاصة في العشر الأواخر، عليك بقراءة 3 أجزاء يومياً (60 صفحة)، وهو وقت مبارك لمضاعفة الأجر.</div>
+                <div class="m-section"><span class="m-highlight">نصيحة ذهبية (ختمة التدبر):</span> اجعل لك مصحفاً بجانبه كتاب تفسير ميسر، لا يكن همك فقط كثرة الصفحات، بل قف عند الآيات التي تحرك قلبك، فالعبرة بالانتفاع لا بمجرد السرد.</div>
+                <div class="m-section"><span class="m-highlight">استغلال الأوقات الضائعة:</span> حمل تطبيقاً للقرآن على هاتفك لتقرأ في المواصلات أو في أوقات الانتظار، فكل حرف بحسنة والحسنة بعشر أمثالها.</div>` },
+                topic4: { 
+                    title: "جوامع الدعاء من الكتاب والسنة", 
+                    body: `<input type="text" id="searchDua" placeholder="بحث سريع في الأدعية..." onkeyup="filterDua()">
+                    <div class="m-section" onclick="copyText(this)"><span class="m-highlight">من القرآن الكريم:</span> 
+                    • {رَبَّنا آتِنا فِي الدُّنيا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنا عَذابَ النّارِ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا آمَنَّا بِمَا أَنزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ * رَبَّنَا وَآتِنَا مَا وَعَدتَّنا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنا ظَلَمنا أَنفُسَنا وَإِن لَم تَغفِر لَنا وَتَرحَمنا لَنَكونَنَّ مِنَ الخاسِرينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ الظَّالِمِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ زِدْنِي عِلْمًا}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَنزِلْنِي مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ الْمُنزيلينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ * وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأنتَ خَيْرُ الرَّاحِمِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا هَبْ لَنَا مِنْ أَزْواجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبَنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ * رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا ۖ إِنَّكَ أَنتَ الْعَزِيزُ الْحَكِيمُ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَل لِّي مِن لَّدُنكَ سلطانًا نَّصيرًا}.</div>
+                    
+                    <div class="m-section" onclick="copyText(this)"><span class="m-highlight">من السنة النبوية:</span> 
+                    • اللهمَّ أحسِنْ عاقبتَنا في الأمورِ كلِّها، وأجِرْنا من خِزيِ الدنيا وعذابِ الآخرةِ.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ أعنِّي على ذِكرك وشُكرك وحُسن عبادتك.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك العفو والعافية في ديني ودنيااي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، واحفظني من بين يديَّ، ومن خلفي، وأعوذ بعظمتك أن أُغتال من تحتي.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنيااي التي فيها معاشي، وأصلح لي آخرتي التي إليها معادي، واجعل الحياة زيادة لي في كل خير والموت راحة لي من كل شر.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أعوذ بك من عذاب القبر، ومن فتنة المسيح الدجال، ومن فتنة المحيا والممات، اللهم إني أعوذ بك من المأثم والمغرم.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أعوذ بك من زوال نعمتك، وتحول عافيتك، وفجاءة نقمتك، ومن جميع سخطك.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إنك عفو تحب العفو فاعفُ عني.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ اهدني وارزقني وعافني وارحمني.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ آتِ نفسي تقواها، زكِّها أنت خير من زكاها، إنك وليُّها ومولاها.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أعوذ بك من قلب لا يخشع، ونفس لا تشبع، وعلم لا ينفع، ودعوة لا يُستجاب لها.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، والهرم وعذاب القبر، وضلع الدين وغلبة الرجال.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك بأن لك الحمد، لا إله إلا أنت، بديع السموات والأرض، يا ذا الجلال والإكرام، يا حي يا قيوم.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك الثبات في الأمر، والعزيمة على الرشد، وأسألك شكر نعمتك، وحسن عبادتك، وأسألك قلباً سليماً، ولساناً صادقاً، وأسألك من خير ما تعلم، وأعوذ بك من شر ما تعلم، وأستغفرك لما تعلم، إنك أنت علام الغيوب.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ ألهمني رشدي، وقني شر نفسي.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ قني شر نفسي، واعزم لي على أرشد أمري، اللهم اغفر لي ما أسررت وما أعلنت، وما أخطأت وما تعمدت، ما علمت وما جهلت.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ فارج الهم، كاشف الغم، مجيب دعوة المضطرين، رحمن الدنيا والآخرة ورحيمهما، أنت ترحمني فارحمني رحمة تغنيني بها عن رحمة من سواك.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك خير المسألة، وخير الدعاء، وخير النجاح، وخير العمل، وخير الثواب، وخير الحياة، وخير الممات، وثبتني وثقل موازيني، وحقق إيماني، وارفع درجتي، وتقبل الخير وخواتمه وأوله وآخره وظاهره وباطنه والدرجات العلى من الجنة آمين.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك الطيبات، وفعل الخيرات، وترك المنكرات، وحب المساكين، وأن تتوب علي وتغفر لي وترحمني، وإذا أردت في خلقك فتنة فنجني إليك منها غير مفتون.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ وأسألك حبك، وحب من يحبك، وحب عمل يبلغني إلى حبك.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ متعني بما رزقتني، وبارك لي فيه، واخلف على كل غائبة لي بخير.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ انفعني بما علمتني، وعلمني ما ينفعني، وارزقني علماً ينفعني.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك من الخير كله عاجله وآجله، ما علمت منه وما لم أعلم، وأعوذ بك من الشر عاجله وآجله، ما علمت منه وما لم أعلم.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك الجنة وما قرب إليها من قول أو عمل، وأعوذ بك من النار وما قرب إليها من قول أو عمل، وأسألك من خير ما سألك عبدك ورسولك محمد، وأسألك ما قضيت لي من أمر أن تجعل عاقبته رشداً.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك صحة في إيمان، وإيماناً في حسن خلق، ونجاحاً يتبعه فلاح، ورحمة منك وعافية ومغفرة منك ورضواناً.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ أنت الأول لا شيء قبلك، وأنت الآخر لا شيء بعدك، أعوذ بك من شر كل دابة ناصيتها بيدك، وأعوذ بك من الإثم والكسل، ومن عذاب القبر، ومن فتنة الغنى، ومن فتنة الفقر، وأعوذ بك من المأثم والمغرم.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ نقِّ قلبي من الخطايا كما نقيت الثوب الأبيض من الدنس، اللهم باعد بيني وبين خطيئتي كما باعدت بين المشرق والمغرب.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ بعلمك الغيب، وقدرتك على الخلق، أحيني ما علمت الحياة خيراً لي، وتوفني إذا علمت الوفاة خيراً لي.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ وأسألك خشيتك في الغيب والشهادة، وأسألك كلمة الحق في الغضب والرضى، وأسألك القصد في الفقر والغنى، وأسألك نعيماً لا ينفد، وأسألك قرة عين لا تنقطع، وأسألك الرضا بعد القضاء، وأسألك برد العيش بعد الموت، وأسألك لذة النظر إلى وجهك، والشوق إلى لقائك.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ زينا بزينة الإيمان، واجعلنا هداة مهتدين.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إنا نسألك موجبات رحمتك، وعزائم مغفرتك، والسلامة من كل إثم، والغنيمة من كل بر، والفوز بالجنة، والنجاة من النار.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ احفظني بالإسلام قائماً، واحفظني بالإسلام قاعداً، واحفظني بالإسلام راقداً، ولا تشمت بي عدواً حاسداً.</div>
+                    <div class="m-section" onclick="copyText(this)"> • يا مقلب القلوب ثبت قلبي على دينك.</div>
+                    <div class="m-section" onclick="copyText(this)"> • ربِّ أعنِّي ولا تعن عليَّ، وانصرني ولا تنصر عليَّ، وامكر لي ولا تمكر عليَّ، واهدني ويسِّر الهدى لي، وانصرني على من بغى عليَّ.</div>
+                    <div class="m-section" onclick="copyText(this)"> • ربِّ اجعلني لك شكاراً، لك ذكاراً، لك رهاباً، لك مطواعاً، إليك مخبتاً أواهاً منيباً.</div>
+                    <div class="m-section" onclick="copyText(this)"> • ربِّ تقبل توبتي، واغسل حوبتي، وأجب دعوتي، وثبت حجتي، واهدِ قلبي، وسدد لساني، واسلل سخيمة قلبي.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أعوذ برضاك من سخطك، وبمعافاتك من عقوبتك، وأعوذ بك منك لا أحصي ثناء عليك أنت كما أثنيت على نفسك.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك الفردوس الأعلى وما قرب إليه من قول أو عمل.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ رضِّني بقضائك، وبارك لي في قدرك، حتى لا أحب تعجيل ما أخرت ولا تأخير ما عجلت.</div>
+                    <div class="m-section" onclick="copyText(this)"> • لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.</div>
+                    <div class="m-section" onclick="copyText(this)"> • لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ اجعل في قلبي نوراً، وفي سمعي نوراً، وفي بصري نوراً، وعن يميني نوراً، وعن شمالي نوراً، ومن فوقي نوراً، ومن تحتي نوراً، واجعلني نوراً.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ انفعني وانفع بي واجعلني مباركاً أينما كنت.</div>` 
+                },
+                fiqh1: { 
+                    title: "أركان الصيام الأساسية 📜", 
+                    body: `<div class="m-section"><span class="m-highlight">1. النية:</span> محلها القلب, ويجب تبييتها من الليل في صيام الفرض (رمضان)، لقوله ﷺ: «مَنْ لَمْ يُبَيِّتْ الصِّيَامَ قَبْلَ الْفَجْرِ فَلَا صِيَامَ لَهُ».</div>
+                    <div class="m-section"><span class="m-highlight">2. الإمساك:</span> وهو الكف عن المفطرات (أكل، شرب، جماع) من طلوع الفجر الصادق إلى غروب الشمس.</div>
+                    <div class="m-section"><span class="m-highlight">على من يجب الصيام؟</span> يجب على كل مسلم، بالغ، عاقل، مقيم (غير مسافر)، قادر (غير مريض مرضاً يمنعه)، وخالٍ من الموانع الشرعية كالحيض والنفاس.</div>`
+                },
+                fiqh2: { 
+                    title: "مبطلات الصوم (مفسداته) ⚠️", 
+                    body: `<div class="m-section"><span class="m-highlight">1. الأكل والشرب عمداً:</span> أما من أكل أو شرب ناسياً فصومه صحيح وليتم صومه.</div>
+                    <div class="m-section"><span class="m-highlight">2. القيء عمداً:</span> من ذرعه القيء (غصباً عنه) فلا قضاء عليه، ومن استقاء عمداً فليقضِ.</div>
+                    <div class="m-section"><span class="m-highlight">3. المفطرات المعاصرة:</span> كالإبر المغذية التي تقوم مقام الطعام، أما إبر العضل والوريد غير المغذية فلا تفطر عند جمهور العلماء.</div>
+                    <div class="m-section"><span class="m-highlight">4. خروج دم الحيض والنفاس:</span> ولو قبل الغروب بلحظة، ويجب عليها القضاء.</div>`
+                },
+                fiqh3: { 
+                    title: "سنن الصيام المستحبة ✨", 
+                    body: `<div class="m-section"><span class="m-highlight">1. تعجيل الفطر:</span> لقوله ﷺ: «لا يزال الناس بخير ما عجلوا الفطر». والسنة أن يفطر على رطبات، فإن لم يجد فتمرات، فإن لم يجد حسى حسوات من ماء.</div>
+                    <div class="m-section"><span class="m-highlight">2. تأخير السحور:</span> ليكون قريباً من وقت الفجر، وفي السحور بركة عظيمة.</div>
+                    <div class="m-section"><span class="m-highlight">3. الدعاء عند الإفطار:</span> «ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله».</div>
+                    <div class="m-section"><span class="m-highlight">4. كثرة الجود وتلاوة القرآن:</span> كما كان يفعل النبي ﷺ في رمضان.</div>`
+                },
+                fiqh4: { 
+                    title: "آداب الصائم وجوهره 💎", 
+                    body: `<div class="m-section"><span class="m-highlight">حفظ الجوارح:</span> الصيام ليس عن الطعام فقط، بل صيام اللسان عن الغيبة والنمور، والعين عن الحرام.</div>
+                    <div class="m-section"><span class="m-highlight">الصبر على الأذى:</span> إذا سابّه أحد أو شاتمه فليقل "إني صائم.. إني صائم".</div>
+                    <div class="m-section"><span class="m-highlight">الاجتهاد في العشر الأواخر:</span> طلباً لليلة القدر التي هي خير من ألف شهر.</div>
+                    <div class="m-section"><span class="m-highlight">إطعام الطعام:</span> وتفطير الصائمين، فمن فطر صائماً كان له مثل أجره غير أنه لا ينقص من أجر الصائم شيئاً.</div>`
+                }
+            };
+            document.getElementById('mTitle').innerText = content[id].title;
+            const mBody = document.getElementById('mBody');
+            mBody.innerHTML = content[id].body;
+            document.getElementById('infoModal').style.display = 'flex';
+            document.querySelector('.modal-content').scrollTop = 0;
+        }
+        function closeModal() { document.getElementById('infoModal').style.display = 'none'; }
+    </script>
+</body>
+</html>

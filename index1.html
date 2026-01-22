@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MYWAY - المنصة الإيمانية العالمية</title>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-black: #050505;
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --glass: rgba(255, 255, 255, 0.03);
+            --maroon: #800000;
+            --3d-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            --emerald-dark: #0a231e;
+            --emerald-glow: rgba(46, 204, 113, 0.15);
+            --live-green: #22ff22;
+            --bead-orange: #d35400; /* الطبقة البرتقالية */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body { 
+            background-color: var(--bg-black); 
+            color: white; 
+            font-family: 'Cairo', sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 15px; 
+            min-height: 100vh;
+            perspective: 1200px;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        body.modal-open { overflow: hidden; height: 100vh; position: fixed; width: 100%; }
+
+        .info-btn-3d {
+            position: fixed; top: 15px; left: 15px;
+            background: linear-gradient(145deg, var(--gold-light), var(--gold));
+            color: black; padding: 5px 15px; border-radius: 12px;
+            font-weight: 900; font-size: 0.75rem; border: none; z-index: 100;
+            cursor: pointer; box-shadow: var(--3d-shadow);
+        }
+
+        .user-rank-3d {
+            position: fixed; top: 15px; right: 15px;
+            background: rgba(20, 20, 20, 0.9); color: var(--gold);
+            padding: 5px 12px; border-radius: 12px;
+            font-weight: 900; font-size: 0.75rem; border: 1px solid var(--gold); z-index: 100;
+            box-shadow: var(--3d-shadow);
+        }
+
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.98); 
+            z-index: 2000; 
+            justify-content: center; 
+            align-items: center; 
+            backdrop-filter: blur(15px);
+            overscroll-behavior: contain;
+        }
+        
+        .modal-content { 
+            background: #0a0a0a; 
+            border: 1px solid var(--gold); 
+            border-radius: 30px; 
+            width: 95%; 
+            max-width: 420px; 
+            height: 90vh; 
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.15);
+            position: relative;
+            animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        @keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .modal-header { padding: 15px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); text-align: center; }
+
+        .scrollable-area { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; }
+
+        .modal-footer { padding: 10px; background: rgba(212, 175, 55, 0.05); }
+
+        .guide-bead-icon { width: 60px; height: 60px; background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold)); border-radius: 50%; margin: 0 auto 15px; border: 3px solid #5c430d; box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+        .guide-item { margin-bottom: 20px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 15px; border-right: 3px solid var(--gold); }
+        .guide-item span { color: var(--gold-light); font-weight: 900; font-size: 0.9rem; display: block; margin-bottom: 5px; }
+        .guide-item p { color: #bbb; font-size: 0.8rem; line-height: 1.5; }
+
+        .global-stats-inner {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 10px;
+            margin: 10px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .global-stats-inner h5 { color: #888; font-size: 0.65rem; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .stat-value-live { 
+            font-size: 1.3rem; 
+            font-weight: 900; 
+            color: var(--live-green); 
+            text-shadow: 0 0 10px rgba(34, 255, 34, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.8; text-shadow: 0 0 5px rgba(34, 255, 34, 0.3); }
+            50% { opacity: 1; text-shadow: 0 0 15px rgba(34, 255, 34, 0.7); }
+            100% { opacity: 0.8; text-shadow: 0 0 5px rgba(34, 255, 34, 0.3); }
+        }
+
+        .treasures-section { width: 100%; max-width: 400px; margin-bottom: 30px; }
+        .section-tag { color: var(--gold); font-size: 0.8rem; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        
+        .hisn-main-card { background: linear-gradient(145deg, #111, #050505); border: 2px solid var(--gold); border-radius: 25px; padding: 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .hisn-main-card:active { transform: scale(0.98); }
+        .hisn-text h4 { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 4px; }
+        .hisn-text p { color: #888; font-size: 0.7rem; }
+        .hisn-badge { background: var(--maroon); color: white; padding: 4px 10px; border-radius: 8px; font-size: 0.6rem; font-weight: 900; }
+
+        .tasbih-card { width: 100%; max-width: 400px; background: linear-gradient(145deg, #0a0a0a, #151515); border: 1px solid var(--gold); border-radius: 40px; padding: 20px; margin-top: 65px; margin-bottom: 30px; box-shadow: 0 20px 60px rgba(0,0,0,1); text-align: center; transform-style: preserve-3d; }
+        .progress-section { width: 100%; margin-bottom: 15px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--gold); margin-bottom: 5px; font-weight: 700; }
+        .progress-bar-container { width: 100%; height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.2); }
+        #progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 0.5s ease; }
+        .session-header { margin-bottom: 10px; }
+        .session-title { font-size: 0.75rem; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
+        .session-btns { display: flex; justify-content: center; gap: 8px; }
+        .session-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--gold); color: white; font-size: 0.65rem; padding: 3px 10px; border-radius: 8px; cursor: pointer; }
+        .session-btn.active { background: var(--gold); color: black; }
+        .target-circle-container { position: relative; width: 170px; height: 170px; margin: 5px auto; display: flex; align-items: center; justify-content: center; }
+        .svg-ring { position: absolute; transform: rotate(-90deg); }
+        .ring-bg { fill: none; stroke: rgba(255,255,255,0.03); stroke-width: 5; }
+        .ring-fill { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 440; stroke-dashoffset: 440; transition: stroke-dashoffset 0.3s ease; }
+        
+        /* استعادة الطبقة البرتقالية واللمسات ثلاثية الأبعاد */
+        .bead-3d { 
+            width: 120px; height: 120px; 
+            background: radial-gradient(circle at 35% 35%, var(--bead-orange), #222, #000); 
+            border-radius: 50%; border: 4px solid var(--gold); 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            transition: transform 0.1s; transform: translateZ(30px); cursor: pointer; 
+            z-index: 2; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); 
+        }
+        .bead-3d:active { transform: translateZ(10px) scale(0.95); }
+
+        #counter { font-size: 2.8rem; font-weight: 900; color: var(--gold); line-height: 1; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+        .dhikr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
+        .opt-btn { background: var(--glass); border: 1px solid rgba(212, 175, 55, 0.3); color: #eee; padding: 8px 4px; border-radius: 12px; font-size: 0.7rem; font-family: 'Cairo'; cursor: pointer; }
+        
+        .chat-section { 
+            width: 100%; 
+            max-width: 400px; 
+            background: linear-gradient(145deg, var(--emerald-dark), #050505); 
+            border-radius: 35px; 
+            padding: 0 0 20px 0; 
+            border: 1px solid rgba(46, 204, 113, 0.3); 
+            margin-bottom: 50px; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8); 
+            overflow: hidden; 
+        }
+
+        .chat-header-area { 
+            background: linear-gradient(135deg, #d35400, #e67e22); 
+            padding: 18px; 
+            text-align: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        #chat-box { height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 15px 15px; }
+        .chat-inputs { padding: 0 15px; }
+
+        .msg-card-3d { 
+            background: rgba(255, 255, 255, 0.04); 
+            border-right: 4px solid #2ecc71; 
+            padding: 8px 12px; 
+            border-radius: 12px; 
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        .msg-user { font-size: 0.65rem; font-weight: 900; color: #2ecc71; margin-bottom: 3px; }
+        .msg-text { font-size: 0.8rem; color: #ffffff; line-height: 1.4; }
+        
+        .live-dot { width: 9px; height: 9px; background: var(--live-green); border-radius: 50%; box-shadow: 0 0 12px var(--live-green); animation: blink 1.5s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    </style>
+</head>
+<body id="main-body">
+
+    <button class="info-btn-3d" onclick="toggleModal('guide')">❓ الإرشادات</button>
+    <div class="user-rank-3d" id="current-rank">الرتبة: ✨ ذاكر</div>
+
+    <div class="modal" id="appModal" onclick="if(event.target == this) closeAllModals()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" style="color:var(--gold); font-weight:900;"></h3>
+            </div>
+            <div class="scrollable-area" id="modal-body"></div>
+            <div class="modal-footer">
+                <button style="background:var(--maroon); border:none; padding:12px; width:100%; border-radius:15px; font-weight:900; color:white; cursor:pointer;" onclick="closeAllModals()">إغلاق والعودة</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tasbih-card">
+        <div class="progress-section">
+            <div class="progress-label"><span>التقدم نحو الرتبة التالية</span><span id="rank-percent">0%</span></div>
+            <div class="progress-bar-container"><div id="progress-fill"></div></div>
+        </div>
+        <div class="session-header">
+            <div class="session-title">أهداف الجلسات</div>
+            <div class="session-btns">
+                <button class="session-btn active" onclick="setSessionTarget(100)">100</button>
+                <button class="session-btn" onclick="setSessionTarget(500)">500</button>
+                <button class="session-btn" onclick="setSessionTarget(1000)">1000</button>
+            </div>
+        </div>
+        <div id="active-dhikr" style="color:var(--gold); font-weight:900; font-size:1.1rem; height: 1.5rem;">سبحان الله</div>
+        <div class="target-circle-container">
+            <svg class="svg-ring" width="160" height="160"><circle class="ring-bg" cx="80" cy="80" r="70"></circle><circle class="ring-fill" id="target-ring" cx="80" cy="80" r="70"></circle></svg>
+            <div class="bead-3d" id="main-bead" onclick="doCount()"><div id="counter">0</div><div id="session-display">هدف: 100 / 0</div></div>
+        </div>
+
+        <div class="global-stats-inner">
+            <h5>🌍 إجمالي تسبيحات العالم</h5>
+            <div class="stat-value-live">
+                <div class="live-dot"></div>
+                <span id="global-counter-display">0</span>
+            </div>
+        </div>
+
+        <div class="dhikr-grid">
+            <button class="opt-btn" onclick="setDhikr('سبحان الله')">سبحان الله</button>
+            <button class="opt-btn" onclick="setDhikr('الحمد لله')">الحمد لله</button>
+            <button class="opt-btn" onclick="setDhikr('لا اله الا الله')">لا اله الا الله</button>
+            <button class="opt-btn" onclick="setDhikr('الله أكبر')">الله أكبر</button>
+            <button class="opt-btn" onclick="setDhikr('لا حول ولا قوه الا بالله')">لا حول ولا قوه الا بالله</button>
+            <button class="opt-btn" onclick="setDhikr('سبحان الله وبحمده')">سبحان الله وبحمده</button>
+            <button class="opt-btn" onclick="setDhikr('سبحان الله العظيم')">سبحان الله العظيم</button>
+            <button class="opt-btn" onclick="setDhikr('اللهم صل علي محمد')">اللهم صل علي محمد</button>
+            <button class="opt-btn" style="grid-column: span 2; background:var(--maroon); color:white; border:none;" onclick="resetCount()">تصفير العداد</button>
+        </div>
+    </div>
+
+    <div class="treasures-section">
+        <div class="section-tag">💎 <span>كنز المسلم الجامع</span></div>
+        <div class="hisn-main-card" onclick="toggleModal('hisn')">
+            <div class="hisn-text">
+                <h4>🛡️ حصن المسلم الكامل</h4>
+                <p>الأذكار، الرقية الشرعية، وأدعية الكتاب والسنة</p>
+            </div>
+            <div class="hisn-badge">تصفح الآن</div>
+        </div>
+    </div>
+
+    <div class="chat-section">
+        <div class="chat-header-area">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <div class="live-dot"></div>
+                <h2 style="font-size: 1.2rem; color: white; font-weight: 900; text-shadow: 0 2px 5px rgba(0,0,0,0.3);">ملتقى الذاكرين</h2>
+            </div>
+        </div>
+        <div id="chat-box"></div>
+        <div class="chat-inputs">
+            <div style="margin-bottom:10px;"><input type="text" id="uName" placeholder="اسمك الكريم.." style="width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(46,204,113,0.3); color:white; padding:10px; border-radius:12px; outline:none;"></div>
+            <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px;">
+                <textarea id="uMsg" rows="1" placeholder="اكتب رسالة إيمانية.." style="background:rgba(255,255,255,0.07); border:1px solid rgba(46,204,113,0.3); color:white; padding:10px; border-radius:12px; resize:none; outline:none;"></textarea>
+                <button class="send-btn" style="background: #2ecc71; border: none; padding: 10px 18px; border-radius: 12px; color: white; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);" onclick="sendMsg()">🕊️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBl2Jm-KH1TXRWZKcdYLaRQ0LAJJXh6VpE",
+            authDomain: "mywaysite-86618.firebaseapp.com",
+            projectId: "mywaysite-86618",
+            databaseURL: "https://mywaysite-86618-default-rtdb.firebaseio.com/",
+            storageBucket: "mywaysite-86618.firebasestorage.app",
+            messagingSenderId: "549219260713",
+            appId: "1:549219260713:web:9c2e15f5a7b0cbed8bff38"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let count = parseInt(localStorage.getItem('user_count') || 0);
+        let totalIman = parseInt(localStorage.getItem('total_iman_points') || 0);
+        let sessionTarget = 100, sessionCurrent = 0;
+
+        const ranks = [
+            { l: 10000, n: "💎 صديق", i: "💎" }, { l: 9000, n: "🌟 رباني", i: "🌟" }, { l: 8000, n: "📜 حافظ", i: "📜" },
+            { l: 7000, n: "🕌 ناسك", i: "🕌" }, { l: 6000, n: "🛡️ مؤمن", i: "🛡️" }, { l: 5000, n: "🏹 مجاهد", i: "🏹" },
+            { l: 4000, n: "🕯️ عابد", i: "🕯️" }, { l: 3000, n: "📖 قانت", i: "📖" }, { l: 2000, n: "📿 مخبت", i: "📿" },
+            { l: 1000, n: "👑 ملكي", i: "👑" }, { l: 500, n: "💠 أواب", i: "💠" }, { l: 100, n: "⭐ مثابر", i: "⭐" }, { l: 0, n: "✨ ذاكر", i: "✨" }
+        ];
+
+        function getRank(pts) { return ranks.find(r => (pts || 0) >= r.l) || ranks[ranks.length-1]; }
+
+        function toggleModal(type) {
+            const modal = document.getElementById('appModal');
+            const body = document.getElementById('modal-body');
+            const title = document.getElementById('modal-title');
+            
+            if(type === 'guide') {
+                title.innerText = "دليل المسبحة الذكية 🕋";
+                body.innerHTML = `
+                    <div class="guide-bead-icon">📿</div>
+                    <div class="guide-item"><span>🔘 الخرزة المركزية</span><p>انقر على الخرزة الكبيرة لزيادة العداد. ستشعر باهتزاز تفاعلي يؤكد تسجيل تسبيحتك، ويتم حفظ تقدمك تلقائياً على جهازك.</p></div>
+                    <div class="guide-item"><span>🎯 أهداف الجلسات (100، 500، 1000)</span><p>يمكنك اختيار هدفك المفضل؛ الحلقة الذهبية حول المسبحة ستكتمل تدريجياً مع كل تسبيحة لتخبرك بمدى قربك من إنهاء وردك الحالي.</p></div>
+                    <div class="guide-item"><span>📈 شريط الإيمان والرتب</span><p>كل تسبيحة تزيد من "نقاط إيمانك". تابع الشريط العلوي لتعرف متى ستنتقل للرتبة التالية. هناك 12 رتبة إيمانية متميزة تعكس مثابرتك.</p></div>
+                    <div class="guide-item"><span>🌍 العداد العالمي وملتقى الذاكرين</span><p>أنت لست وحدك! العداد الأخضر يظهر تسبيحات المسلمين حول العالم في الوقت الفعلي. يمكنك أيضاً كتابة رسالة تشجيعية في الملتقى لتظهر برتبتك وأيقونتك الخاصة.</p></div>
+                    <div class="guide-item"><span>✨ الأذكار السريعة وتصفير العداد</span><p>اختر نوع الذكر من القائمة السفلية لتغيير النص الذهبي. كما يمكنك استخدام الزر الأحمر (تصفير العداد) لبدء جلسة جديدة من الصفر دون التأثير على نقاط إيمانك الكلية.</p></div>
+                    <div class="guide-item"><span>🛡️ حصن المسلم الكامل</span><p>بالنقر على "كنز المسلم"، ستفتح لك نافذة متكاملة تحتوي على كافة الأذكار والأدعية من كتاب حصن المسلم والرقية الشرعية.</p></div>
+                `;
+            } else if(type === 'hisn') {
+                title.innerText = "حصن المسلم الكامل";
+                body.innerHTML = `<iframe src="https://www.hisnmuslim.com/i/ar/1" style="width:100%; height:70vh; border:none; border-radius:15px;"></iframe>`;
+            }
+
+            modal.style.display = 'flex';
+            document.body.classList.add('modal-open');
+        }
+
+        function closeAllModals() {
+            document.getElementById('appModal').style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
+
+        function updateUI() {
+            document.getElementById('counter').innerText = count;
+            document.getElementById('session-display').innerText = `هدف: ${sessionTarget} / ${sessionCurrent}`;
+            document.getElementById('target-ring').style.strokeDashoffset = 440 - (Math.min(sessionCurrent / sessionTarget, 1) * 440);
+            const r = getRank(totalIman);
+            document.getElementById('current-rank').innerText = "الرتبة: " + r.n;
+            let nextLimit = 10000, currentBase = 0;
+            for(let i=ranks.length-1; i>=0; i--) { if(totalIman < ranks[i].l) { nextLimit = ranks[i].l; currentBase = (ranks[i+1]) ? ranks[i+1].l : 0; break; } }
+            const prog = Math.min(((totalIman - currentBase) / (nextLimit - currentBase)) * 100, 100);
+            document.getElementById('progress-fill').style.width = prog + "%";
+            document.getElementById('rank-percent').innerText = Math.floor(prog) + "%";
+        }
+
+        function doCount() {
+            count++; totalIman++; sessionCurrent++;
+            localStorage.setItem('user_count', count); localStorage.setItem('total_iman_points', totalIman);
+            
+            // إصلاح الاهتزاز التفاعلي ليكون ملموساً في كل الأجهزة
+            if (navigator.vibrate) {
+                if (sessionCurrent >= sessionTarget) {
+                    navigator.vibrate([100, 50, 100]); // اهتزاز مميز عند اكتمال الهدف
+                    sessionCurrent = 0;
+                } else {
+                    navigator.vibrate(35); // اهتزاز خفيف لكل نقرة
+                }
+            }
+            
+            updateUI(); 
+            db.ref('global_counter').transaction(c => (c || 0) + 1);
+        }
+
+        function setDhikr(t) { document.getElementById('active-dhikr').innerText = t; }
+        function setSessionTarget(t) { sessionTarget = t; sessionCurrent = 0; document.querySelectorAll('.session-btn').forEach(b => b.classList.toggle('active', b.innerText == t)); updateUI(); }
+        function resetCount() { if(confirm("تصفير العداد؟")) { count = 0; sessionCurrent = 0; updateUI(); } }
+
+        function sendMsg() {
+            const n = document.getElementById('uName').value, m = document.getElementById('uMsg').value;
+            if(n && m) { db.ref('messages').push({ username: n, message: m, points: totalIman }); document.getElementById('uMsg').value = ''; }
+        }
+
+        db.ref('global_counter').on('value', snap => {
+            document.getElementById('global-counter-display').innerText = (snap.val() || 0).toLocaleString();
+        });
+
+        db.ref('messages').limitToLast(15).on('value', snap => {
+            const box = document.getElementById('chat-box'); box.innerHTML = '';
+            snap.forEach(child => {
+                const d = child.val(); const r = getRank(d.points);
+                box.innerHTML += `<div class="msg-card-3d"><div class="msg-user">${r.i} ${d.username}</div><div class="msg-text">${d.message}</div></div>`;
+            });
+            box.scrollTop = box.scrollHeight;
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>

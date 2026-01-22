@@ -1,0 +1,206 @@
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700;900&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+<div id="night-sanctuary" style="background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%); min-height: 100vh; width: 100%; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; color: #f1f5f9; position: absolute; top: 0; left: 0;">
+
+    <div id="reader-overlay" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.98); z-index: 2000; padding: 10px; overflow-y: auto; box-sizing: border-box;">
+        <div style="width: 92%; max-width: 600px; margin: 20px auto; background: #1e293b; border: 2px solid #d4af37; border-radius: 25px; padding: 20px; position: relative; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4); box-sizing: border-box;">
+            <h2 id="reader-title" style="color: #d4af37; font-family: 'Aref Ruqaa'; text-align: center; margin-bottom: 20px; font-size: 1.5rem;"></h2>
+            <div id="reader-content" style="line-height: 1.8; font-size: 1.3rem; text-align: justify; color: #f8fafc; margin-bottom: 30px; direction: rtl; word-wrap: break-word; font-family: 'Amiri', serif;"></div>
+            <button onclick="closeReader()" style="width: 100%; background: #d4af37; color: #0f172a; border: none; padding: 15px; border-radius: 15px; font-weight: bold; font-size: 1rem; cursor: pointer;">تمت القراءة .. إغلاق</button>
+        </div>
+    </div>
+
+    <div style="background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0) 100%); padding: 35px 20px; border-bottom: 1px solid rgba(212, 175, 55, 0.3);">
+        <div style="text-align: center; margin-bottom: 25px;">
+            <h1 style="font-family: 'Aref Ruqaa'; color: #d4af37; font-size: 2.1rem; text-shadow: 2px 4px 8px rgba(0,0,0,0.5);">مِيزَانُ الأَعْمَالِ</h1>
+            <p style="font-size: 0.85rem; color: #94a3b8; letter-spacing: 1px;">"دقة الميزان في تفاصيل الإيمان"</p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; height: 110px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 20px; gap: 8px; box-shadow: inset 2px 2px 10px rgba(0,0,0,0.4), 0 4px 15px rgba(0,0,0,0.3); border: 1px solid rgba(212, 175, 55, 0.1);">
+            <div class="stat-bar"><div id="bar-sat"></div><small>س</small></div>
+            <div class="stat-bar"><div id="bar-sun"></div><small>ح</small></div>
+            <div class="stat-bar"><div id="bar-mon"></div><small>ن</small></div>
+            <div class="stat-bar"><div id="bar-tue"></div><small>ث</small></div>
+            <div class="stat-bar"><div id="bar-wed"></div><small>ر</small></div>
+            <div class="stat-bar"><div id="bar-thu"></div><small>خ</small></div>
+            <div class="stat-bar"><div id="bar-fri"></div><small>ج</small></div>
+        </div>
+        <p style="text-align: center; font-size: 0.8rem; margin-top: 15px; color: #d4af37; font-weight: bold;">معدل الالتزام الأسبوعي: <span id="weekly-avg">0</span>%</p>
+    </div>
+
+    <div style="padding: 20px; padding-bottom: 120px;">
+        <div class="smart-card" style="border-right: 4px solid #d4af37;">
+            <h3 class="card-title">◈ الصلوات الخمس والفرائض</h3>
+            <div class="sub-group">
+                <p class="group-label">أداء الصلوات في وقتها:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">فجر <input type="checkbox" id="c1" onchange="updateMizan()" class="task" data-weight="6"></label>
+                    <label class="mini-check">ظهر <input type="checkbox" id="c2" onchange="updateMizan()" class="task" data-weight="6"></label>
+                    <label class="mini-check">عصر <input type="checkbox" id="c3" onchange="updateMizan()" class="task" data-weight="6"></label>
+                    <label class="mini-check">مغرب <input type="checkbox" id="c4" onchange="updateMizan()" class="task" data-weight="6"></label>
+                    <label class="mini-check">عشاء <input type="checkbox" id="c5" onchange="updateMizan()" class="task" data-weight="6"></label>
+                </div>
+            </div>
+            <div class="sub-group">
+                <p class="group-label">بر الوالدين وصلة الرحم:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">بر الوالدين <input type="checkbox" id="c6" onchange="updateMizan()" class="task" data-weight="5"></label>
+                    <label class="mini-check">صلة الرحم <input type="checkbox" id="c7" onchange="updateMizan()" class="task" data-weight="5"></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="smart-card" style="margin-top: 25px; border-right: 4px solid #34d399;">
+            <h3 class="card-title">◈ زاد النوافل والذكر</h3>
+            <div class="sub-group">
+                <p class="group-label">أذكار اليومية:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">صباح <input type="checkbox" id="c8" onchange="updateMizan()" class="task" data-weight="4"></label>
+                    <label class="mini-check">مساء <input type="checkbox" id="c9" onchange="updateMizan()" class="task" data-weight="4"></label>
+                    <label class="mini-check">نوم <input type="checkbox" id="c10" onchange="updateMizan()" class="task" data-weight="4"></label>
+                </div>
+            </div>
+            <div class="sub-group">
+                <p class="group-label">خلوة الليل والقرآن:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">وتر <input type="checkbox" id="c11" onchange="updateMizan()" class="task" data-weight="4"></label>
+                    <label class="mini-check">قيام <input type="checkbox" id="c12" onchange="updateMizan()" class="task" data-weight="4"></label>
+                    <label class="mini-check">ملك <input type="checkbox" id="c13" onchange="updateMizan()" class="task" data-weight="4"></label>
+                    <label class="mini-check">ورد قرآن <input type="checkbox" id="c14" onchange="updateMizan()" class="task" data-weight="5"></label>
+                </div>
+            </div>
+            <div class="sub-group" style="background: rgba(52, 211, 153, 0.05); border: 1px solid rgba(52, 211, 153, 0.2);">
+                <p class="group-label" style="color: #34d399;">سنن يوم الجمعة:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">الكهف <input type="checkbox" id="c15" onchange="updateMizan()" class="task" data-weight="8"></label>
+                    <label class="mini-check">صلاة نبي <input type="checkbox" id="c16" onchange="updateMizan()" class="task" data-weight="7"></label>
+                    <label class="mini-check">ساعة إجابة <input type="checkbox" id="c17" onchange="updateMizan()" class="task" data-weight="5"></label>
+                </div>
+            </div>
+            <label class="check-item"><span>السنن الرواتب (12 ركعة)</span><input type="checkbox" id="c18" onchange="updateMizan()" class="task" data-weight="5"></label>
+            <label class="check-item"><span>صلاة الضحى</span><input type="checkbox" id="c19" onchange="updateMizan()" class="task" data-weight="5"></label>
+        </div>
+
+        <div class="smart-card" style="border-right: 4px solid #fde047; margin-top: 25px;">
+            <h3 class="card-title" style="color: #fde047;">✨ موازين ثقيلة (أعمال القلوب والمعاملات)</h3>
+            <div class="sub-group">
+                <p class="group-label">سلامة الصدر (تجنب الآفات):</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">غيبة <input type="checkbox" id="c20" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">نميمة <input type="checkbox" id="c21" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">حسد <input type="checkbox" id="c22" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                </div>
+            </div>
+            <div class="sub-group">
+                <p class="group-label">الأخلاق القلبية:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">كظم غيظ <input type="checkbox" id="c23" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">عفو <input type="checkbox" id="c24" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">إيثار <input type="checkbox" id="c25" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                </div>
+            </div>
+            <div class="sub-group">
+                <p class="group-label">نفع الناس:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">مريض <input type="checkbox" id="c26" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">جنازة <input type="checkbox" id="c27" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">ملهوف <input type="checkbox" id="c28" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">محتاج <input type="checkbox" id="c29" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                </div>
+            </div>
+            <div class="sub-group">
+                <p class="group-label">عبادات إضافية:</p>
+                <div class="checkbox-grid">
+                    <label class="mini-check">صيام <input type="checkbox" id="c30" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                    <label class="mini-check">صدقة جارية <input type="checkbox" id="c31" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+                </div>
+            </div>
+            <label class="check-item"><span>دعاء للغير بظهر الغيب</span><input type="checkbox" id="c32" onchange="updateMizan()" class="task-extra" data-extra="5"></label>
+        </div>
+
+        <div style="margin-top: 35px; text-align: center; background: linear-gradient(145deg, #1e293b, #0f172a); padding: 25px; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+            <div style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">ميزانك الدقيق الآن</div>
+            <div id="daily-score" style="font-size: 3.2rem; font-weight: 900; color: #d4af37; margin: 10px 0; text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);">0%</div>
+            <p id="rank-text" style="font-size: 0.9rem; color: #fde047; margin-bottom: 20px; font-weight: bold;">كل خيار يرفع ميزانك..</p>
+            <button onclick="saveTodayScore()" style="background: linear-gradient(145deg, #d4af37, #aa8a2e); color: #0f172a; border: none; padding: 18px; border-radius: 50px; font-weight: 900; width: 100%; font-size: 1.1rem; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.4); transition: 0.3s;">اعتماد وحفظ الميزان</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* الحفاظ التام على الهوية البصرية 3D */
+    :root { --gold: #d4af37; --bg-dark: #0f172a; --card-bg: #1e293b; }
+    body { margin: 0; padding: 0; background: var(--bg-dark); direction: rtl; overflow-x: hidden; }
+    .smart-card { background: var(--card-bg); border-radius: 25px; padding: 20px; box-shadow: 10px 10px 20px rgba(0,0,0,0.4); margin-top: 20px; border: 1px solid rgba(255,255,255,0.05); }
+    .card-title { color: var(--gold); font-size: 1rem; margin-bottom: 18px; font-weight: 700; }
+    .sub-group { background: rgba(0,0,0,0.2); padding: 15px; border-radius: 18px; margin-bottom: 15px; }
+    .group-label { font-size: 0.75rem; color: #94a3b8; margin-bottom: 12px; }
+    .checkbox-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mini-check { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: #e2e8f0; gap: 8px; background: rgba(255,255,255,0.03); padding: 8px; border-radius: 12px; min-width: 50px; }
+    .mini-check input, .check-item input { width: 22px; height: 22px; accent-color: var(--gold); }
+    .check-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 5px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .stat-bar { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+    .stat-bar div { width: 100%; background: var(--gold); border-radius: 8px 8px 2px 2px; transition: height 0.8s; min-height: 8px; opacity: 0.2; }
+    .stat-bar small { font-size: 0.7rem; margin-top: 8px; color: #94a3b8; }
+</style>
+
+<script>
+    // وظائف التحكم في واجهة القراءة
+    function closeReader() { document.getElementById('reader-overlay').style.display = 'none'; }
+
+    const days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const todayKey = days[new Date().getDay()];
+
+    function updateMizan() {
+        let score = 0;
+        let checksStatus = {};
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(t => {
+            if(t.checked) {
+                // الحساب الدقيق بناءً على الوزن المعطى لكل فقرة علمية
+                score += parseInt(t.getAttribute('data-weight') || t.getAttribute('data-extra') || 0);
+            }
+            checksStatus[t.id] = t.checked;
+        });
+
+        if(score > 100) score = 100;
+
+        document.getElementById('daily-score').innerText = score + "%";
+        document.getElementById('rank-text').innerText = score < 50 ? "بداية المسير.." : score < 100 ? "ميزان صالح" : "ميزان ثقيل مباھي!";
+        
+        // حفظ الحالة والنتيجة تلقائياً لضمان استمرارية البيانات للمستخدمين
+        localStorage.setItem('mizan_data_v2_' + todayKey, JSON.stringify(checksStatus));
+        localStorage.setItem('mizan_score_v2_' + todayKey, score);
+        
+        loadWeeklyData();
+    }
+
+    function saveTodayScore() {
+        updateMizan();
+        alert("تم اعتماد وحفظ الميزان ليومك بنجاح.");
+    }
+
+    function loadWeeklyData() {
+        let totalSum = 0;
+        days.forEach(day => {
+            let val = parseInt(localStorage.getItem('mizan_score_v2_' + day) || 0);
+            let bar = document.getElementById('bar-' + day);
+            if(bar) {
+                bar.style.height = val + "%";
+                bar.style.opacity = val > 5 ? "1" : "0.2";
+            }
+            totalSum += val;
+        });
+        document.getElementById('weekly-avg').innerText = Math.round(totalSum / 7);
+    }
+
+    window.onload = function() {
+        const savedChecks = JSON.parse(localStorage.getItem('mizan_data_v2_' + todayKey) || '{}');
+        document.querySelectorAll('input[type="checkbox"]').forEach(t => {
+            if(savedChecks[t.id] !== undefined) {
+                t.checked = savedChecks[t.id];
+            }
+        });
+        updateMizan();
+    };
+</script>
