@@ -2,102 +2,89 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     
     <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://padlet.net https://*.padlet.com https://static.cloudflareinsights.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://padlet.net https://*.padlet.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
     
     <title>ساحة أثرٌ يمتد</title>
     <style>
-        body { 
-            background-color: #3b3f2f; 
+        :root {
+            --gold: #c5a059;
+            --dark-green: #3b3f2f;
+            --beige: #f5f5dc;
+        }
+        body, html { 
+            background-color: var(--dark-green); 
             font-family: 'Cairo', sans-serif; 
-            margin: 0; 
-            padding: 0; 
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            margin: 0; padding: 0; 
+            height: 100%; overflow: hidden; 
         }
         .main-container {
-            background: #3b3f2f;
-            padding: 20px 15px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
+            display: flex; flex-direction: column;
+            height: 100vh; padding: 10px; box-sizing: border-box;
         }
         
-        /* تصميم الإشارة الضوئية */
-        .status-indicator {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            background-color: #ffcf40; /* لون ذهبي مشع */
-            border-radius: 50%;
-            margin-left: 8px;
-            box-shadow: 0 0 0 rgba(255, 207, 64, 0.4);
-            animation: pulse 2s infinite;
+        /* البطاقة الدعوية المصغرة */
+        .invite-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(59, 63, 47, 0.98); z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
         }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 207, 64, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(255, 207, 64, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 207, 64, 0); }
+        .invite-card {
+            background: var(--beige);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 15px 20px; /* تقليل الحشوة لتصغير الحجم */
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            width: 75%; /* تصغير العرض */
+            max-width: 280px; /* أقصى عرض للبطاقة */
+            animation: fadeIn 0.4s ease-out;
         }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 
         h1 { 
-            color: #c5a059; 
-            text-align: center; 
-            font-family: 'Reem Kufi', sans-serif; 
-            font-size: 2.2rem; 
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.6); 
-            margin: 10px 0 5px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: var(--gold); font-family: 'Reem Kufi', sans-serif; 
+            font-size: 1.6rem; margin: 8px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .subtitle {
-            color: #f5f5dc; 
-            text-align: center; 
-            font-size: 1.1rem; 
-            margin-bottom: 20px;
-            opacity: 0.9;
+        .pulse-dot {
+            width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+            animation: pulse-gold 2s infinite;
         }
+        @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(197, 160, 89, 0); } 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); } }
+
         .padlet-wrapper { 
-            border-radius: 15px; 
-            overflow: hidden; 
-            background: white; 
-            border: 3px solid #c5a059; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
-            flex-grow: 1; 
-            margin-bottom: 15px;
+            flex-grow: 1; border-radius: 12px; overflow: hidden; 
+            border: 2px solid var(--gold); background: white;
+            margin-bottom: 8px;
         }
         .back-btn {
-            width: 100%; 
-            padding: 18px; 
-            background: #c5a059; 
-            border: none; 
-            border-radius: 12px; 
-            color: #3b3f2f; 
-            font-weight: bold; 
-            font-size: 1.1rem;
-            box-shadow: 0 6px 0 #8d7340; 
-            cursor: pointer;
+            width: 100%; padding: 10px; background: var(--gold); border: none;
+            border-radius: 8px; color: var(--dark-green); font-weight: bold;
+            font-size: 0.95rem; box-shadow: 0 3px 0 #8d7340; cursor: pointer;
         }
+        .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8d7340; }
     </style>
 </head>
 <body>
-    <div class="main-container">
-        <h1>
-            <span class="status-indicator"></span>
-            ساحة أثرٌ يمتد
-        </h1>
-        <div class="subtitle">ميدانكم الحر لنشر العلم وترك الأثر الطيب</div>
-        
-        <div class="padlet-wrapper">
-            <iframe src="https://padlet.com/embed/8739pttbh9f6cufu" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" style="width:100%;height:100%;min-height:500px;display:block;"></iframe>
-        </div>
 
-        <button class="back-btn" onclick="window.location.href='index4.html'">العودة للواجهة الرئيسية</button>
+    <div id="welcomeInvite" class="invite-overlay">
+        <div class="invite-card">
+            <h3 style="font-family: 'Reem Kufi'; color: var(--dark-green); margin-top: 5px;">✨ أهلاً بك</h3>
+            <p style="color: var(--dark-green); font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">في <b>ساحة أثرٌ يمتد</b>، شاركنا الخير واترك بصمة صالحة.</p>
+            <button class="back-btn" onclick="document.getElementById('welcomeInvite').style.display='none'">دخول</button>
+        </div>
     </div>
+
+    <div class="main-container">
+        <h1><span class="pulse-dot"></span> ساحة أثرٌ يمتد</h1>
+        <div class="padlet-wrapper">
+            <iframe src="https://padlet.com/embed/8739pttbh9f6cufu" frameborder="0" style="width:100%; height:100%; display:block;"></iframe>
+        </div>
+        <button class="back-btn" onclick="window.location.href='index4.html'">العودة للرئيسية</button>
+    </div>
+
 </body>
 </html>
