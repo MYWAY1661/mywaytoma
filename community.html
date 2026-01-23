@@ -3,88 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
     
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://padlet.net https://*.padlet.com https://static.cloudflareinsights.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://padlet.net https://*.padlet.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
     
-    <title>ساحة أثرٌ يمتد</title>
     <style>
         :root {
             --gold: #c5a059;
             --dark-green: #3b3f2f;
-            --beige: #f5f5dc;
+            --ivory: #fffdf5;
+            --burgundy: #630d0d;
+            --live-green: #2ecc71;
         }
-        body, html { 
-            background-color: var(--dark-green); 
-            font-family: 'Cairo', sans-serif; 
-            margin: 0; padding: 0; 
-            height: 100%; overflow: hidden; 
-        }
-        .main-container {
-            display: flex; flex-direction: column;
-            height: 100vh; padding: 10px; box-sizing: border-box;
-        }
-        
-        /* البطاقة الدعوية المصغرة */
-        .invite-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(59, 63, 47, 0.98); z-index: 1000;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .invite-card {
-            background: var(--beige);
-            border: 2px solid var(--gold);
-            border-radius: 15px;
-            padding: 15px 20px; /* تقليل الحشوة لتصغير الحجم */
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            width: 75%; /* تصغير العرض */
-            max-width: 280px; /* أقصى عرض للبطاقة */
-            animation: fadeIn 0.4s ease-out;
-        }
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 
-        h1 { 
-            color: var(--gold); font-family: 'Reem Kufi', sans-serif; 
-            font-size: 1.6rem; margin: 8px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-        }
-        .pulse-dot {
-            width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
-            animation: pulse-gold 2s infinite;
-        }
-        @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(197, 160, 89, 0); } 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); } }
+        body { background-color: var(--dark-green); font-family: 'Cairo', sans-serif; margin: 0; padding: 0; color: var(--ivory); overflow-x: hidden; }
 
-        .padlet-wrapper { 
-            flex-grow: 1; border-radius: 12px; overflow: hidden; 
-            border: 2px solid var(--gold); background: white;
-            margin-bottom: 8px;
+        /* واجهة التطبيق العلوي */
+        .app-header {
+            background: rgba(59, 63, 47, 0.9); backdrop-filter: blur(10px);
+            padding: 15px; position: sticky; top: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
-        .back-btn {
-            width: 100%; padding: 10px; background: var(--gold); border: none;
-            border-radius: 8px; color: var(--dark-green); font-weight: bold;
-            font-size: 0.95rem; box-shadow: 0 3px 0 #8d7340; cursor: pointer;
+
+        .status-indicator { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--gold); }
+        .live-dot { width: 8px; height: 8px; background: var(--live-green); border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); } 70% { transform: scale(1.2); box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); } }
+
+        /* منطقة كتابة الأثر (Input Card) */
+        .creation-zone {
+            margin: 20px 15px; background: var(--ivory); border-radius: 25px; padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: perspective(1000px) rotateX(2deg);
         }
-        .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8d7340; }
+
+        .input-title { width: 100%; border: none; background: transparent; font-size: 1.1rem; font-weight: 900; color: var(--burgundy); border-bottom: 1px solid #ddd; padding: 8px 0; margin-bottom: 15px; font-family: 'Cairo'; outline: none; }
+        .input-content { width: 100%; border: none; background: transparent; font-size: 1rem; color: #333; resize: none; font-family: 'Cairo'; min-height: 80px; outline: none; }
+
+        .tools-bar { display: flex; gap: 10px; margin-top: 15px; overflow-x: auto; padding-bottom: 5px; }
+        .tool-btn { background: #eee; color: #555; border: none; padding: 6px 15px; border-radius: 15px; font-size: 0.8rem; white-space: nowrap; cursor: pointer; transition: 0.3s; }
+        .tool-btn.active { background: var(--gold); color: white; font-weight: bold; }
+
+        .publish-fab { width: 100%; border: none; border-radius: 15px; padding: 12px; font-weight: 900; margin-top: 15px; cursor: pointer; background: var(--gold); color: var(--dark-green); box-shadow: 0 4px 0 #8d7340; }
+
+        /* جدار البصمات (Feed) */
+        .impact-feed { padding: 15px; display: flex; flex-direction: column; gap: 20px; }
+        .impact-card { background: var(--ivory); color: #333; border-radius: 20px; padding: 20px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.2); border-right: 6px solid var(--gold); animation: slideIn 0.5s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .card-badge { position: absolute; top: -10px; left: 20px; background: var(--burgundy); color: white; padding: 3px 12px; border-radius: 8px; font-size: 0.7rem; }
+        .card-footer { margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.8rem; color: #888; }
+
+        .nav-btn { background: var(--gold); border: none; border-radius: 50%; width: 45px; height: 45px; color: var(--dark-green); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
     </style>
 </head>
 <body>
 
-    <div id="welcomeInvite" class="invite-overlay">
-        <div class="invite-card">
-            <h3 style="font-family: 'Reem Kufi'; color: var(--dark-green); margin-top: 5px;">✨ أهلاً بك</h3>
-            <p style="color: var(--dark-green); font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">في <b>ساحة أثرٌ يمتد</b>، شاركنا الخير واترك بصمة صالحة.</p>
-            <button class="back-btn" onclick="document.getElementById('welcomeInvite').style.display='none'">دخول</button>
+    <div class="app-header">
+        <button class="nav-btn" onclick="window.location.href='index4.html'">🏠</button>
+        <h2 style="margin: 0; font-family: 'Reem Kufi'; color: var(--gold); font-size: 1.2rem;">أثرٌ يمتد</h2>
+        <div class="status-indicator">
+            <div class="live-dot"></div>
+            <span>متصل مباشر</span>
         </div>
     </div>
 
-    <div class="main-container">
-        <h1><span class="pulse-dot"></span> ساحة أثرٌ يمتد</h1>
-        <div class="padlet-wrapper">
-            <iframe src="https://padlet.com/embed/8739pttbh9f6cufu" frameborder="0" style="width:100%; height:100%; display:block;"></iframe>
+    <div class="creation-zone">
+        <input type="text" id="pTitle" class="input-title" placeholder="عنوان البصمة..">
+        <textarea id="pContent" class="input-content" placeholder="ماذا تريد أن تترك خلفك اليوم؟"></textarea>
+        
+        <div class="tools-bar">
+            <button class="tool-btn active" onclick="setType(this, 'تغريدة')">تغريدة</button>
+            <button class="tool-btn" onclick="setType(this, 'مقال')">مقال حر</button>
+            <button class="tool-btn" onclick="setType(this, 'سؤال')">سؤال</button>
+            <button class="tool-btn" onclick="setType(this, 'رسالة')">رسالة خير</button>
         </div>
-        <button class="back-btn" onclick="window.location.href='index4.html'">العودة للرئيسية</button>
+
+        <button class="publish-fab" onclick="publish()">نشر البصمة في السجل ✨</button>
     </div>
 
+    <div class="impact-feed" id="feed">
+        <div class="impact-card" style="border-right-color: var(--burgundy);">
+            <span class="card-badge" style="background: var(--gold); color: var(--dark-green);">📌 بصمة مثبتة</span>
+            <h3 style="margin: 0 0 10px 0; color: var(--burgundy);">كُن أثراً يمتد.. البصمة التي لا تغيب</h3>
+            <p style="font-size: 0.95rem; line-height: 1.6;">بوابة طريقي لم تُبنَ لتكون مجرد شفرات، بل منارة لكل من يسعى لترك أثر طيب يبقى خلفه كصدقة جارية..</p>
+            <div class="card-footer"><span>بواسطة: الإدارة</span><span>دائم</span></div>
+        </div>
+    </div>
+
+    <script>
+        // إعدادات Firebase الخاصة بك يا أليكس
+        const firebaseConfig = {
+            apiKey: "AIzaSyBl2Jm-KH1TXRWZKcdYLaRQ0LAJJXh6VpE",
+            authDomain: "mywaysite-86618.firebaseapp.com",
+            projectId: "mywaysite-86618",
+            databaseURL: "https://mywaysite-86618-default-rtdb.firebaseio.com/",
+            storageBucket: "mywaysite-86618.firebasestorage.app",
+            messagingSenderId: "549219260713",
+            appId: "1:549219260713:web:9c2e15f5a7b0cbed8bff38"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let currentType = "تغريدة";
+
+        function setType(btn, type) {
+            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentType = type;
+        }
+
+        // إرسال البيانات لـ Firebase ليرى الجميع نفس الشيء
+        function publish() {
+            const title = document.getElementById('pTitle').value;
+            const content = document.getElementById('pContent').value;
+
+            if(title && content) {
+                db.ref('community_impact').push({
+                    title: title,
+                    content: content,
+                    type: currentType,
+                    timestamp: Date.now()
+                });
+                document.getElementById('pTitle').value = '';
+                document.getElementById('pContent').value = '';
+            } else { alert("اكمل بيانات أثرك يا طيب"); }
+        }
+
+        // الاستماع الفوري وجلب الرسائل للجميع
+        db.ref('community_impact').limitToLast(15).on('value', snap => {
+            const feed = document.getElementById('feed');
+            // نبقي فقط على البطاقة المثبتة ونمسح الباقي للتحديث
+            const pinned = feed.firstElementChild;
+            feed.innerHTML = '';
+            feed.appendChild(pinned);
+
+            snap.forEach(child => {
+                const data = child.val();
+                const card = document.createElement('div');
+                card.className = 'impact-card';
+                card.innerHTML = `
+                    <span class="card-badge">${data.type}</span>
+                    <h3 style="margin:0 0 10px 0; color:var(--burgundy);">${data.title}</h3>
+                    <p style="font-size:0.95rem; line-height:1.6;">${data.content}</p>
+                    <div class="card-footer"><span>بواسطة: عضو مبادر</span><span>الآن</span></div>
+                `;
+                feed.insertBefore(card, feed.children[1]); // تظهر تحت المثبتة مباشرة
+            });
+        });
+    </script>
 </body>
 </html>
