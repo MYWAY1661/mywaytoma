@@ -3,14 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="بوابة طريقي الإسلامية - وجهتك لترك أثر طيب، ميزان الأعمال، وساحة النشر الحر">
-<meta name="keywords" content="بوابة طريقي, ساحة أثر يمتد, إسلامي, ميزان الأعمال, صدقة جارية">
-<meta property="og:title" content="بوابة طريقي | اترك أثراً يمتد">
-<meta property="og:description" content="انضم إلينا في ساحتنا التفاعلية وشاركنا علمك وخواطرك.">
-<meta property="og:image" content="https://i.ibb.co/W8JmWZM/1000100862.jpg">
-<meta name="google-site-verification" content="VYFhF1Mi9NrwafaXG1n2DyYXl4Y25DbHofOnppxqY4o" />
+    <meta name="keywords" content="بوابة طريقي, ساحة أثر يمتد, إسلامي, ميزان الأعمال, صدقة جارية">
+    <meta property="og:title" content="بوابة طريقي | اترك أثراً يمتد">
+    <meta property="og:description" content="انضم إلينا في ساحتنا التفاعلية وشاركنا علمك وخواطرك.">
+    <meta property="og:image" content="https://i.ibb.co/W8JmWZM/1000100862.jpg">
+    <meta name="google-site-verification" content="VYFhF1Mi9NrwafaXG1n2DyYXl4Y25DbHofOnppxqY4o" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>بوابة طريقي - MYWAY</title>
-    
+    <link rel="icon" type="image/png" href="https://i.ibb.co/W8JmWZM/1000100862.jpg">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/W8JmWZM/1000100862.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "بوابة طريقي - MYWAY",
+  "url": "https://mywaytoma.netlify.app/",
+  "image": "https://i.ibb.co/W8JmWZM/1000100862.jpg"
+}
+</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
@@ -18,7 +30,6 @@
     <style> 
         :root {
             --maroon-dark: #4a0000;
-            --maroon-dark: #4a0000;   
             --maroon-light: #800000;  
             --bg-beige: #f5f5dc;      
             --gold-leaf: #d4af37;     
@@ -28,230 +39,323 @@
             --gold: #c5a059; 
             --light-gold: #ffecb3;
             --emerald: #065f46;
+            --deep-orange: #CC5500; 
+            --glass: rgba(255, 255, 255, 0.1);
+            --shadow-3d: 0 10px 20px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.2);
+            --glass-bg: rgba(15, 15, 15, 0.85);
+            --dreamy-cyan: #81ecec;
+            --dreamy-purple: #a29bfe;
+            --dreamy-gold: #ffeaa7;
+            --orange-main: #ff9f43; 
+            --orange-text-dark: #2d1d0a;
         }
 
-     * { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-    -webkit-tap-highlight-color: transparent;
-    font-family: 'Cairo', sans-serif !important; 
-}
-        #gate-screen {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon-light) 100%);
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Cairo', sans-serif !important; 
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+            background-color: var(--ivory);
+            height: 100%;
+        }
+
+        /* --- تحديث الشريط العلوي (البرتقالي) --- */
+        .top-strip {
+            width: 92%;
+            max-width: 400px;
+            height: 50px;
+            background: rgba(204, 85, 0, 0.85); 
+            backdrop-filter: blur(10px); 
             display: flex;
-            flex-direction: column; 
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            z-index: 9999;
-            overflow: hidden;
-            transition: opacity 0.8s ease, transform 0.8s ease;
-            will-change: opacity, transform;
+            padding: 0 15px;
+            margin: 10px auto; 
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            z-index: 1100;
+            position: sticky;
+            top: 10px;
+            border: 1px solid rgba(255,255,255,0.25);
+            transition: 0.3s;
         }
 
-        .gate-timer-container {
-            margin-top: 15px;
-            text-align: center;
-            z-index: 10;
-            position: relative;
+        .hamburger-lines {
+            cursor: pointer;
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 22px;
+            height: 18px;
         }
-        
-        .ramadan-spark { position: absolute; pointer-events: none; will-change: transform; }
+
+        .hamburger-lines div {
+            width: 100%;
+            height: 2px;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+            transform-origin: right;
+        }
+
+        .hamburger-lines.open div:nth-child(1) { transform: rotate(-45deg) translate(-2px, 0px); }
+        .hamburger-lines.open div:nth-child(2) { opacity: 0; transform: translateX(20px); }
+        .hamburger-lines.open div:nth-child(3) { transform: rotate(45deg) translate(-2px, 0px); }
+
+        .strip-text {
+            color: white;
+            font-weight: 900;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* --- تعديل القائمة الجانبية لتكون أصغر وأكثر تناسقاً --- */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 75%; /* تقليل العرض */
+            max-width: 260px; /* تحديد الحد الأقصى */
+            height: 100%;
+            background: linear-gradient(180deg, var(--maroon-dark) 0%, #300000 100%);
+            backdrop-filter: blur(15px);
+            z-index: 1500;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px 12px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.6);
+            border-left: 2px solid var(--gold-leaf);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .side-menu.active {
+            right: 0;
+        }
+
+        /* إضافة ترويسة بسيطة داخل القائمة */
+        .menu-header-box {
+            padding: 20px 10px;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 15px;
+        }
+        .menu-header-box img {
+            height: 50px;
+            filter: drop-shadow(0 0 5px var(--gold-leaf));
+        }
+
+        .side-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(2px);
+            display: none;
+            z-index: 1400;
+        }
+
+        .side-menu-item {
+            padding: 10px 14px; 
+            color: var(--light-gold);
+            font-weight: 700;
+            font-size: 0.8rem; /* تقليل حجم الخط ليناسب القائمة النحيفة */
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* توزيع الأيقونة والنص */
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            box-shadow: var(--shadow-3d);
+        }
+
+        .side-menu-item:active {
+            background: var(--gold-leaf);
+            color: var(--maroon-dark);
+            transform: scale(0.95);
+        }
+
+        .side-menu-item i {
+            font-size: 1rem;
+        }
+
+        /* بقية التنسيقات الأصلية دون تغيير نهائياً */
+        .brand-header { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 15px 0; background: var(--ivory); }
+        .main-logo-img { height: 90px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1)); margin-bottom: 10px; }
+        #gate-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon-light) 100%); display: flex; flex-direction: column;  justify-content: center; align-items: center; z-index: 9999; overflow: hidden; }
+        .gate-timer-container { margin-top: 15px; text-align: center; z-index: 10; position: relative; }
+        .ramadan-spark { position: absolute; pointer-events: none; }
         .s1 { content: '⭐'; color: #ffd700; animation: orbit 5s linear infinite; top: -10px; left: 50%; }
         .s2 { content: '🌙'; color: #fff; animation: orbit 7s linear infinite reverse; top: -10px; left: 50%; }
         .s3 { content: '✨'; color: #f0e68c; animation: orbit 4s linear infinite; top: 0; left: 50%; font-size: 0.7rem; }
         .s4 { content: '⭐'; color: #c0c0c0; animation: orbit 6s linear infinite reverse; top: 5px; left: 50%; }
-        
-        .firework { 
-            position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%; 
-            animation: explode 2s ease-out infinite; opacity: 0; box-shadow: 0 0 10px white;
-            will-change: transform, opacity;
-        }
-
-        @keyframes explode {
-            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-            100% { transform: translate3d(0, -100px, 0) scale(0); opacity: 0; }
-        }
-
-        @keyframes orbit {
-            from { transform: rotate(0deg) translateX(85px) rotate(0deg); opacity: 0.8; }
-            to { transform: rotate(360deg) translateX(85px) rotate(-360deg); opacity: 0.8; }
-        }
-
-        .gate-timer-title {
-            color: var(--maroon-dark);
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            display: block;
-        }
-        .gate-timer {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-        }
-        .gate-timer-box {
-            background: rgba(74, 0, 0, 0.05);
-            border: 1px solid var(--gold-leaf);
-            padding: 5px 8px;
-            border-radius: 8px;
-            text-align: center;
-            min-width: 50px;
-        }
-        .gate-timer-box .num {
-            display: block;
-            color: var(--maroon-light);
-            font-size: 1rem;
-            font-weight: 700;
-            font-family: 'Cairo', sans-serif;
-        }
-        .gate-timer-box .label {
-            color: #444;
-            font-size: 0.55rem;
-            font-weight: 600;
-        }
-
-        .divine-light {
-            position: absolute;
-            width: 100%; height: 100%;
-            background-image: radial-gradient(1.5px 1.5px at 100px 150px, var(--gold-leaf), transparent);
-            background-repeat: repeat;
-            background-size: 300px 300px;
-            opacity: 0.15;
-            z-index: 0;
-        }
-
-        .shrine-gateway {
-            position: relative;
-            z-index: 2;
-            width: 88%;
-            max-width: 400px; 
-            min-height: 560px;
-            background: var(--bg-beige);
-            border: 2px solid var(--gold-leaf);
-            border-radius: 200px 200px 40px 40px; 
-            padding: 30px 20px 25px 20px; 
-            text-align: center;
-            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
-            animation: float 6s ease-in-out infinite;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            will-change: transform;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate3d(0, 0, 0); }
-            50% { transform: translate3d(0, -15px, 0); }
-        }
-
+        .firework { position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%; animation: explode 2s ease-out infinite; opacity: 0; box-shadow: 0 0 10px white; }
+        @keyframes explode { 0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } 100% { transform: translate3d(0, -100px, 0) scale(0); opacity: 0; } }
+        @keyframes orbit { from { transform: rotate(0deg) translateX(85px) rotate(0deg); opacity: 0.8; } to { transform: rotate(360deg) translateX(85px) rotate(-360deg); opacity: 0.8; } }
+        .gate-timer-title { color: var(--maroon-dark); font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; display: block; }
+        .gate-timer { display: flex; gap: 8px; justify-content: center; }
+        .gate-timer-box { background: rgba(74, 0, 0, 0.05); border: 1px solid var(--gold-leaf); padding: 5px 8px; border-radius: 8px; text-align: center; min-width: 50px; }
+        .gate-timer-box .num { display: block; color: var(--maroon-light); font-size: 1rem; font-weight: 700; }
+        .gate-timer-box .label { color: #444; font-size: 0.55rem; font-weight: 600; }
+        .divine-light { position: absolute; width: 100%; height: 100%; background-image: radial-gradient(1.5px 1.5px at 100px 150px, var(--gold-leaf), transparent); background-repeat: repeat; background-size: 300px 300px; opacity: 0.15; z-index: 0; }
+        .shrine-gateway { position: relative; z-index: 2; width: 88%; max-width: 400px; min-height: 560px; background: var(--bg-beige); border: 2px solid var(--gold-leaf); border-radius: 200px 200px 40px 40px; padding: 30px 20px 25px 20px; text-align: center; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5); animation: float 6s ease-in-out infinite; display: flex; flex-direction: column; justify-content: space-between; }
+        @keyframes float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -15px, 0); } }
         .logo-container { width: 150px; height: 150px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
         .logo-container img { max-width: 100%; height: auto; filter: drop-shadow(0 0 2px var(--gold-leaf)); }
         .middle-space { flex-grow: 1; display: flex; justify-content: center; align-items: center; min-height: 140px; width: 100%; }
         .mosque-image { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15)); animation: fadeIn 2s ease-out; }
-
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-
         .slogan { font-size: 0.8rem; color: var(--maroon-light); letter-spacing: 3px; margin-bottom: 10px; display: block; font-weight: 700; }
-        .enter-btn { background: var(--maroon-dark); color: var(--gold-leaf); border: 2px solid var(--gold-leaf); padding: 12px 0; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.3s ease; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); width: 60%; margin: 10px auto 0 auto; display: block; }
-        
+        .enter-btn { background: var(--maroon-dark); color: var(--gold-leaf); border: 1px solid var(--gold-leaf); padding: 10px 0; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.3s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); width: 60%; margin: 10px auto 0 auto; display: block; }
         #description { margin-top: 15px; font-size: 0.8rem; color: #444; }
         .date-line { font-size: 0.85rem; color: var(--maroon-dark); font-weight: 700; margin-top: 10px; direction: rtl; }
         .footer-info { position: absolute; bottom: 20px; z-index: 2; font-size: 0.7rem; color: var(--gold-leaf); font-weight: 600; letter-spacing: 1.5px; opacity: 0.9; }
 
-        /* CSS الكود الثاني */
-        #main-content { display: none; background-color: var(--ivory); min-height: 100vh; font-family: 'Cairo', sans-serif; overflow-x: hidden; padding-bottom: 80px; position: relative; }
+        #main-content { display: none; background-color: var(--ivory); min-height: 100vh; overflow-x: hidden; padding-bottom: 70px; position: relative; }
         .container { margin: 0 auto; padding: 15px; display: flex; flex-direction: column; align-items: center; } 
-        .ramadan-panel { width: 100%; max-width: 400px; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, var(--burgundy) 0%, #7e1616 100%); padding: 20px; border-radius: 30px; border: 1px solid var(--gold); }
-        .timer-boxes { display: flex; justify-content: center; gap: 8px; }
-        .time-box { flex: 1; background: rgba(255, 255, 255, 0.1); padding: 10px 2px; border-radius: 12px; border: 1px solid rgba(255, 215, 0, 0.3); }
-        .time-box .digit { display: block; color: var(--light-gold); font-size: 1.4rem; font-weight: 900; }
-        .time-box .text { color: #fff; font-size: 0.6rem; }
-
-        .random-btn { width: 100%; max-width: 400px; background: var(--ivory); color: var(--burgundy); border: 2px solid var(--gold); padding: 12px; border-radius: 15px; margin-bottom: 15px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-
+        
+        .random-btn { width: 100%; max-width: 400px; background: var(--ivory); color: var(--burgundy); border: 1px solid var(--gold); padding: 10px; border-radius: 12px; margin-bottom: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         .radio-strip { background: var(--dark-green); width: 100%; max-width: 400px; padding: 10px 18px; border-radius: 50px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
         .radio-strip span { color: white; font-weight: 700; font-size: 0.8rem; }
         .radio-strip a { color: var(--light-gold); text-decoration: none; font-size: 0.7rem; font-weight: 700; margin-right: 10px; border-bottom: 1px solid var(--gold); }
         .play-btn { background: white; color: var(--dark-green); border: none; padding: 6px 15px; border-radius: 20px; cursor: pointer; font-weight: 900; font-size: 0.7rem; }
-        
         .fiqh-container { width: 100%; max-width: 400px; background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); border-radius: 20px; padding: 15px; margin-bottom: 15px; border: 1.5px solid var(--gold); }
         .fiqh-header { color: var(--light-gold); font-weight: 900; font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .fiqh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .fiqh-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--gold); color: white; padding: 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-
+        .fiqh-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--gold); color: white; padding: 8px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
         .progress-container { width: 100%; background: #e0e0e0; border-radius: 10px; height: 10px; margin: 10px 0; overflow: hidden; }
         .progress-fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.4s ease; }
         .goal-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.95rem; }
         .goal-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--burgundy); }
-
         .gallery-container { width: 100%; max-width: 400px; height: 320px; position: relative; overflow: hidden; border-radius: 20px; border: 2px solid var(--gold); margin-bottom: 15px; touch-action: pan-y; }
         .gallery-track { display: flex; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
         .gallery-card { min-width: 100%; height: 100%; position: relative; }
         .gallery-card img { width: 100%; height: 100%; object-fit: cover; }
         .card-caption { position: absolute; bottom: 0; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.9) 30%); color: #efefef; padding: 20px 15px; text-align: center; font-size: 0.75rem; line-height: 1.6; font-weight: 600; }
         .gallery-ctrl { position: absolute; top: 12px; left: 12px; z-index: 120; background: rgba(255,255,255,0.9); border: 1px solid var(--gold); width: 35px; height: 35px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--burgundy); }
-        
-        .topics-grid { width: 100%; max-width: 400px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
-        .topic-ribbon { height: 60px; padding: 5px 10px; border-radius: 8px; color: white; font-weight: 600; font-size: 0.8rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.3; width: 100%; }
-        .rib-1 { background: #b45309; } .rib-2 { background: #1e40af; } .rib-3 { background: #065f46; } .rib-4 { background: #7f1d1d; }
-        
-        .back-btn { background: none; color: var(--burgundy); border: 1.5px solid var(--burgundy); padding: 10px 25px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.75rem; cursor: pointer; margin-top: 10px; }
 
-        .footer-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--burgundy); border-top: 1px solid var(--gold); height: 50px; display: flex; align-items: center; justify-content: center; z-index: 1000; }
-        #footText { color: var(--light-gold); font-size: 0.8rem; font-weight: 700; transition: opacity 0.5s; text-align: center; padding: 0 10px; }
-        
-        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:2000; align-items:center; justify-content:center; padding:15px; }
-        .modal-content { background:var(--ivory); width:100%; max-width:420px; max-height: 85vh; border-radius:25px; padding:25px; position:relative; overflow-y: auto; border: 2px solid var(--gold); -webkit-overflow-scrolling: touch; }
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+            direction: rtl;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+
+        .button-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-dreamy {
+            position: relative;
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 8px;
+            color: #e0e0e0;
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-right: 3px solid var(--dreamy-cyan); 
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-back-unique {
+            background: var(--orange-main); 
+            border: 1px solid var(--orange-main);
+            border-right: 5px solid #cc7a29; 
+            color: var(--orange-text-dark); 
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(255, 159, 67, 0.4);
+            backdrop-filter: none; 
+        }
+
+        .btn-back-unique .status-dot {
+            background: var(--orange-text-dark);
+            box-shadow: 0 0 5px var(--orange-text-dark);
+        }
+
+        .status-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 6px currentColor;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .btn-dreamy:active { transform: scale(0.96); }
+
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:2000; align-items:center; justify-content:center; padding:15px; touch-action: none; }
+        .modal-content { background:var(--ivory); width:100%; max-width:420px; max-height: 85vh; border-radius:25px; padding:35px 20px 20px 20px; position:relative; overflow-y: auto; border: 2px solid var(--gold); -webkit-overflow-scrolling: touch; }
         .m-section { margin-bottom: 12px; padding: 12px; background: #f9f6e5; border-right: 4px solid var(--gold); border-radius: 6px; font-size: 1rem; line-height: 1.7; color: #222; font-weight: 600; text-align: justify; }
         .m-highlight { color: var(--burgundy); font-weight: 700; display: block; margin-bottom: 5px; border-bottom: 1.5px solid var(--gold); width: fit-content; font-size: 1.05rem; }
-        
-        .bottom-close-btn { background: var(--burgundy); color: var(--light-gold); border: 1px solid var(--gold); padding: 12px 30px; border-radius: 50px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.8rem; cursor: pointer; margin: 20px auto 10px auto; display: block; }
-        
         #copy-toast { visibility: hidden; min-width: 200px; background-color: var(--dark-green); color: #fff; text-align: center; border-radius: 50px; padding: 12px; position: fixed; z-index: 3000; bottom: 80px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; font-weight: 600; }
         #copy-toast.show { visibility: visible; animation: fadeInOut 2s; }
         @keyframes fadeInOut { 0% { opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
-
         #searchDua { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--gold); margin-bottom: 15px; font-family: 'Cairo'; font-size: 0.85rem; outline: none; }
-
-        /* تعديل طبقة المسبحة/الميزان - الزر في المنتصف والأعلى */
-        #dynamic-layer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; background: #000; }
-        .layer-close { 
-            position: absolute; 
-            top: 10px; 
-            left: 50%; 
-            transform: translateX(-50%); 
-            z-index: 10001; 
-            background: var(--gold); 
-            color: #000; 
-            border: 2px solid var(--maroon-dark); 
-            padding: 5px 15px; 
-            border-radius: 50px; 
-            font-weight: 900; 
-            font-family: 'Cairo'; 
-            font-size: 0.7rem; 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-        }
+        #dynamic-layer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; background: #000; touch-action: none; }
         #dynamic-frame { width: 100%; height: 100%; border: none; }
-        .modal-content {
-    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-    /* cubic-bezier: هذا الرقم السحري هو ما يجعل الحركة "مطاطية" (Bounce) وليست آلية جافة */
-}
+        .drag-handle-3d { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 50px; height: 6px; background: rgba(184, 134, 11, 0.4); backdrop-filter: blur(8px); border-radius: 10px; border-top: 1px solid rgba(255, 255, 255, 0.5); border-bottom: 1px solid rgba(0, 0, 0, 0.3); box-shadow: 0 2px 6px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.2); z-index: 10001; cursor: pointer; transition: 0.3s; }
+        .drag-handle-3d:active { background: var(--gold-leaf); transform: translateX(-50%) scale(1.1); }
+        .modal-content { animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-@keyframes scaleIn {
-    from { 
-        transform: scale(0.8) rotateX(-20deg); /* تبدأ صغيرة ومنحنية للخلف */
-        opacity: 0; /* تكون شفافة تماماً */
-    }
-    to { 
-        transform: scale(1) rotateX(0deg); /* تعود لحجمها الطبيعي وتستقيم أمام عينك */
-        opacity: 1; /* تصبح واضحة تماماً */
-    }
-}
+        #dhikr-bar-container {
+            position: fixed;
+            bottom: 0;
+            left: 0; 
+            right: 0; 
+            width: 100vw; 
+            height: 60px;
+            z-index: 1300;
+            background: transparent;
+            border: none;
+            overflow: hidden;
+            display: none;
+            margin: 0;
+            padding: 0;
+        }
+        #dhikr-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -291,21 +395,35 @@
     </div>
 
     <div id="main-content">
-        <div class="container">
-            <div class="ramadan-panel">
-                <span id="ram-panel-title" style="color:var(--light-gold); font-weight:700; margin-bottom:10px; display:block;">اقترب خير الشهور ١٤٤٧</span>
-                <div class="timer-boxes">
-                    <div class="time-box"><span class="digit" id="d">00</span><span class="text" id="lbl-d">يوم</span></div>
-                    <div class="time-box"><span class="digit" id="h">00</span><span class="text" id="lbl-h">ساعة</span></div>
-                    <div class="time-box"><span class="digit" id="m">00</span><span class="text" id="lbl-m">دقيقة</span></div>
-                    <div class="time-box"><span class="digit" id="s">00</span><span class="text" id="lbl-s">ثانية</span></div>
-                </div>
+        <div class="side-menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+        
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header-box">
+                <img src="Logo.png" alt="Logo">
             </div>
+            <a class="side-menu-item" onclick="toggleMenu(); openModal('topic1')">أسرار شهر شعبان <span>📖</span></a>
+            <a class="side-menu-item" onclick="toggleMenu(); openModal('topic2')">هل جهزت لرمضان؟ <span>🌙</span></a>
+            <a class="side-menu-item" onclick="toggleMenu(); openModal('topic3')">خطة ختم القرآن <span>✨</span></a>
+            <a class="side-menu-item" onclick="toggleMenu(); openModal('topic4')">جوامع الدعاء <span>🤲</span></a>
+            <a class="side-menu-item" onclick="toggleMenu(); openDynamicLayer('index5.html')">دردشة وتسبيح <span>📿</span></a>
+            <a class="side-menu-item" onclick="toggleMenu(); openDynamicLayer('mizan.html')">ميزان الأعمال <span>⚖️</span></a>
+            <a class="side-menu-item" onclick="toggleMenu(); openDynamicLayer('community.html')">مساحة أثرٌ يمتد <span>✨</span></a>
+        </div>
 
-            <button class="random-btn" onclick="showRandomDua()">
-                <span>✨</span> بشائر اليوم (دعاء عشوائي) <span>✨</span>
-            </button>
+        <div class="top-strip" id="mainHeader">
+            <div class="hamburger-lines" id="burgerIcon" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <span class="strip-text">MYWAY IS ISLAM</span>
+        </div>
 
+        <div class="brand-header">
+            <img src="Logo.png" alt="Logo" class="main-logo-img">
+        </div>
+
+        <div class="container">
             <div class="radio-strip">
                 <div style="display: flex; align-items: center;">
                     <span id="radio-label">إذاعة القرآن الكريم</span>
@@ -340,40 +458,73 @@
                     <div class="gallery-card"><img src="3.jpg" loading="lazy"><div class="card-caption">عن <b>أبي هريرة</b> رضي الله عنه قال: قال رسول الله <u>ﷺ</u>: «<b>مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا</b> غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ» متفق عليه.</div></div>
                     <div class="gallery-card"><img src="4.jpg" loading="lazy"><div class="card-caption">عن <b>عائشة</b> رضي الله عنها قالت: قال رسول الله <u>ﷺ</u>: «<b>أَحَبُّ الأَعْمَالِ إِلَى اللهِ أَدْوَمُهَا وَإِنْ قلَّ</b>» متفق عليه. <i>فقليلٌ من العمل</i> تداوم عليه خير.</div></div>
                     <div class="gallery-card"><img src="5.jpg" loading="lazy"><div class="card-caption">عن <b>أنس بن مالك</b> رضي الله عنه قال: قال النبي <u>ﷺ</u>: «<b>تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً</b>» متفق عليه. فلا تحرموا أنفسكم من هذه <i>البركة</i>.</div></div>
-                    <div class="gallery-card"><img src="6.jpg" loading="lazy"><div class="card-caption">عن <b>عمر بن الخطاب</b> رضي الله عنه قال: سمعت رسول الله <u>ﷺ</u> يقول: «<b>إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</b>، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى» متفق عليه.</div></div>
+                    <div class="gallery-card"><img src="6.jpg" loading="lazy"><div class="card-caption">عن <b>عمر بن الخطاب</b> رضي الله عنه قال: سمعت رسول الله <u>ﷺ</u> يقول: «<b>إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</b>، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوي» متفق عليه.</div></div>
                     <div class="gallery-card"><img src="7.jpg" loading="lazy"><div class="card-caption">عن <b>أبي هريرة</b> رضي الله عنه قال <u>ﷺ</u>: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ: <b>سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ</b>»</div></div>
-                    <div class="gallery-card"><img src="8.jpg" loading="lazy"><div class="card-caption">عن <b>عبدالله بن عمرو</b> قال: قال رسول الله <u>ﷺ</u>: «يُقَالُ لِصَاحِبِ الْقُرْآنِ: <b>اقْرَأْ وَارْتَقِ وَرَتِّلْ</b>، فَإِنَّ مَنْ زَنْزِلَتَكَ عند <i>آخِرِ آيَةٍ تَقْرَؤُهَا</i>»</div></div>
-                    <div class="gallery-card"><img src="10.jpg" loading="lazy"><div class="card-caption">عن <b>طلحة بن عبيد الله</b> أنَّ النَّبيَّ صلَّى اللَّهُ علَيهِ وسلَّمَ كانَ إذا رَأى الهلالَ قالَ: «<b>اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالإِيمَانِ، وَالسَّلامَةِ وَالإِسْلامِ، رَبِّي وَرَبُّكَ اللَّهُ</b>»</div></div>
+                    <div class="gallery-card"><img src="8.jpg" loading="lazy"><div class="card-caption">عن <b>عبدالله بن عمرو</b> قال: قال رسول الله <u>ﷺ</u>: «يُقَالُ لِصَاحِبِ الْقُرْآنِ: <b>اقْرأْ وَارْتَقِ وَرَتِّلْ</b>، فَإِنَّ مَنْ زَنْزِلَتَكَ عند <i>آخِرِ آيَةٍ تَقْرَؤُهَا</i>»</div></div>
+                    <div class="gallery-card"><img src="10.jpg" loading="lazy"><div class="card-caption">عن <b>طلحة بن عبيد الله</b> أنَّ النَّبيَّ صلَّى اللَّهُ علَيهِ وسلَّمَ كانَ إذا رَأى الهلالَ قالَ: «<b>اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالإِيمَانِ، وَالسَّلامَةِ وَالإِصْلامِ، رَبِّي وَرَبُّكَ اللَّهُ</b>»</div></div>
                     <div class="gallery-card"><img src="11.jpg" loading="lazy"><div class="card-caption">عن <b>أبي هريرة</b> رضي الله عنه أن رسول الله <u>ﷺ</u> قال: «إِذَا جَاءَ <b>رَمَضَانُ</b> فُتِّحَتْ أَبْوَابُ <b>الْجَنَّةِ</b>، وَغُلِّقَتْ أَبْوَابُ <b>النَّارِ</b>» متفق عليه.</div></div>
                 </div>
             </div>
 
-            <div class="topics-grid">
-                <button id="rib-txt-1" class="topic-ribbon rib-1" onclick="openModal('topic1')">أسرار شهر شعبان 📖</button>
-                <button id="rib-txt-2" class="topic-ribbon rib-2" onclick="openModal('topic2')">هل جهزت لرمضان؟ 🌙</button>
-                <button id="rib-txt-3" class="topic-ribbon rib-3" onclick="openModal('topic3')">خطة ختم القرآن ✨</button>
-                <button id="rib-txt-4" class="topic-ribbon rib-4" onclick="openModal('topic4')">جوامع الدعاء 🤲</button>
-                <button class="topic-ribbon" style="background: #1b3022; border: 1px solid var(--gold); color: var(--light-gold); font-weight: 700; grid-column: span 2;" onclick="openDynamicLayer('index5.html')">📿 دردشة وتسبيح </button>
-<button class="topic-ribbon" style="background: #1a237e; border: 1px solid var(--gold); color: white; font-weight: 700; grid-column: span 2;" onclick="openDynamicLayer('mizan.html')">⚖️ ميزان الأعمال الدقيق</button>
-                <button class="topic-ribbon" style="background: #b8860b; border: 1.5px solid #f5f5dc; box-shadow: 0 5px 0 #785a06; color: white; font-weight: bold; grid-column: span 2; margin-top: 10px; border-radius: 12px; padding: 15px; cursor: pointer; font-family: 'Cairo', sans-serif;" onclick="window.location.href='community.html'">
-    ✨ مساحة أثرٌ يمتد (للنشر الحر)
-</button>
-            </div>
+            <div class="dashboard-container">
+                <div class="button-stack">
+                    <a onclick="openModal('topic1')" class="btn-dreamy" style="border-right-color: var(--dreamy-purple);">
+                        <div class="status-dot"></div>
+                        أسرار شعبان 📖
+                    </a>
+                    <a onclick="openModal('topic2')" class="btn-dreamy" style="border-right-color: var(--dreamy-gold);">
+                        <div class="status-dot"></div>
+                        تجهز لرمضان 🌙
+                    </a>
+                    <a onclick="openModal('topic3')" class="btn-dreamy" style="border-right-color: var(--dreamy-cyan);">
+                        <div class="status-dot"></div>
+                        ختم القرآن ✨
+                    </a>
+                    <a onclick="openModal('topic4')" class="btn-dreamy" style="border-right-color: #fab1a0;">
+                        <div class="status-dot"></div>
+                        جوامع الدعاء 🤲
+                    </a>
+                </div>
 
-            <button class="back-btn" onclick="backToGate()">العودة للواجهة</button>
+                <div class="button-stack">
+                    <a onclick="openDynamicLayer('index5.html')" class="btn-dreamy" style="border-right-color: #74b9ff;">
+                        <div class="status-dot"></div>
+                        دردشة وتسبيح 📿
+                    </a>
+                    <a onclick="openDynamicLayer('mizan.html')" class="btn-dreamy" style="border-right-color: #55efc4;">
+                        <div class="status-dot"></div>
+                        ميزان الأعمال ⚖️
+                    </a>
+                    <a onclick="openDynamicLayer('community.html')" class="btn-dreamy" style="border-right-color: #fd79a8;">
+                        <div class="status-dot"></div>
+                        أثرٌ يمتد ✨
+                    </a>
+                    <a onclick="backToGate()" class="btn-dreamy btn-back-unique">
+                        <div class="status-dot"></div>
+                        العودة للواجهة
+                    </a>
+                </div>
+            </div>
         </div>
 
-        <div class="footer-bar"><div id="footText">«لَا يَزَالُ لِسَانُكَ رَطْبًا مِنْ ذِكْرِ اللهِ»</div></div>
-
-        <div id="infoModal" class="modal"><div class="modal-content"><span onclick="closeModal()" style="position:absolute; top:10px; left:15px; font-size:25px; cursor:pointer; color:var(--burgundy);">&times;</span><h2 id="mTitle" style="color:var(--burgundy); border-bottom:1px solid var(--gold); padding-bottom:10px; font-size: 1.1rem; text-align: center; font-weight: 900;"></h2><div id="mBody" style="margin-top:15px;"></div><button class="bottom-close-btn" onclick="closeModal()">إغلاق المقال</button></div></div>
+        <div id="infoModal" class="modal">
+            <div class="modal-content">
+                <div class="drag-handle-3d" onclick="closeModal()"></div>
+                <h2 id="mTitle" style="color:var(--burgundy); border-bottom:1px solid var(--gold); padding-bottom:10px; font-size: 1.1rem; text-align: center; font-weight: 900; margin-top: 10px;"></h2>
+                <div id="mBody" style="margin-top:15px;"></div>
+            </div>
+        </div>
         
         <div id="copy-toast">تم نسخ الدعاء بنجاح</div>
-        
         <audio id="audioSrc" src="https://s34.radiolize.com/radio/8050/radio.mp3" preload="none"></audio>
     </div>
 
+    <div id="dhikr-bar-container">
+        <iframe id="dhikr-frame" src="dhikr-store.html"></iframe>
+    </div>
+
     <div id="dynamic-layer">
-        <button class="layer-close" onclick="closeDynamicLayer()">🏠 عودة للموقع</button>
+        <div class="drag-handle-3d" onclick="closeDynamicLayer()"></div>
         <iframe id="dynamic-frame" src=""></iframe>
     </div>
 
@@ -394,10 +545,8 @@
                 const h = Math.floor((diff % 864e5) / 36e5);
                 const m = Math.floor((diff % 36e5) / 6e4);
                 const s = Math.floor((diff % 6e4) / 1000);
-
-                const ids = ['gd', 'd', 'gh', 'h', 'gm', 'm', 'gs', 's'];
-                const values = [d, d, h, h, m, m, s, s];
-                
+                const ids = ['gd', 'gh', 'gm', 'gs'];
+                const values = [d, h, m, s];
                 ids.forEach((id, index) => {
                     const el = document.getElementById(id);
                     if(el) el.innerText = values[index].toString().padStart(2, '0');
@@ -409,6 +558,16 @@
         setInterval(updateTimers, 1000);
         updateTimers();
 
+        function toggleMenu() {
+            const menu = document.getElementById('sideMenu');
+            const overlay = document.getElementById('menuOverlay');
+            const burger = document.getElementById('burgerIcon');
+            
+            menu.classList.toggle('active');
+            burger.classList.toggle('open');
+            overlay.style.display = menu.classList.contains('active') ? 'block' : 'none';
+        }
+
         function enterSite() {
             const gate = document.getElementById('gate-screen');
             gate.style.opacity = "0";
@@ -416,21 +575,25 @@
             setTimeout(() => {
                 gate.style.display = "none";
                 document.getElementById('main-content').style.display = "block";
+                document.getElementById('dhikr-bar-container').style.display = "block"; 
                 startMainSystems();
+                initSwiperGestures();
+                initUniversalSwipe(); 
             }, 800);
         }
 
         function backToGate() {
             document.getElementById('main-content').style.display = "none";
+            document.getElementById('dhikr-bar-container').style.display = "none"; 
             const gate = document.getElementById('gate-screen');
             gate.style.display = "flex";
             setTimeout(() => {
                 gate.style.opacity = "1";
                 gate.style.transform = "scale(1)";
+                window.scrollTo(0,0);
             }, 50);
         }
 
-        // وظيفة الاستدعاء الجديدة
         function openDynamicLayer(page) {
             document.getElementById('dynamic-frame').src = page;
             document.getElementById('dynamic-layer').style.display = 'block';
@@ -440,18 +603,48 @@
             document.getElementById('dynamic-frame').src = '';
         }
 
+        function initUniversalSwipe() {
+            let startX = 0, startY = 0;
+            const elements = [document.getElementById('dynamic-layer'), document.getElementById('infoModal')];
+            elements.forEach(el => {
+                el.addEventListener('touchstart', e => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, {passive: true});
+                el.addEventListener('touchend', e => {
+                    const diffX = e.changedTouches[0].clientX - startX;
+                    const diffY = e.changedTouches[0].clientY - startY;
+                    if (Math.abs(diffX) > 80 && Math.abs(diffX) > Math.abs(diffY)) {
+                        if (el.id === 'dynamic-layer') closeDynamicLayer(); else closeModal();
+                    }
+                }, {passive: true});
+            });
+        }
+
+        function initSwiperGestures() {
+            let touchstartX = 0, touchendX = 0, touchstartY = 0, touchendY = 0;
+            const content = document.getElementById('main-content');
+            content.addEventListener('touchstart', e => { touchstartX = e.changedTouches[0].screenX; touchstartY = e.changedTouches[0].screenY; }, {passive: true});
+            content.addEventListener('touchend', e => { touchendX = e.changedTouches[0].screenX; touchendY = e.changedTouches[0].screenY; handleGesture(); }, {passive: true});
+            function handleGesture() {
+                const deltaX = touchendX - touchstartX;
+                const deltaY = touchendY - touchstartY;
+                if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 70) {
+                    const menu = document.getElementById('sideMenu');
+                    const modal = document.getElementById('infoModal');
+                    if (deltaX < 0) { if (!menu.classList.contains('active') && modal.style.display !== 'flex') toggleMenu(); } 
+                    else if (deltaX > 0) { if (menu.classList.contains('active')) toggleMenu(); else if (modal.style.display === 'flex') closeModal(); }
+                }
+            }
+        }
+
         function startMainSystems() {
             const track = document.getElementById('track');
             if(!track) return;
             let startX = 0, currentIdx = 0, isDragging = false, isAuto = true;
             const updatePos = () => { track.style.transform = `translate3d(${currentIdx * 100}%, 0, 0)`; };
-            
             window.toggleAuto = function() {
                 const btn = document.getElementById('galCtrl');
                 if (isAuto) { clearInterval(autoPlay); btn.innerText = "▶"; isAuto = false; }
                 else { autoPlay = setInterval(moveNext, 5000); btn.innerText = "⏸"; isAuto = true; }
             };
-
             track.parentNode.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDragging = true; }, {passive: true});
             track.parentNode.addEventListener('touchmove', e => {
                 if (!isDragging) return;
@@ -461,23 +654,11 @@
                     updatePos(); isDragging = false;
                 }
             }, {passive: true});
-
             const moveNext = () => { currentIdx = (currentIdx + 1) % 10; updatePos(); };
             let autoPlay = setInterval(moveNext, 5000);
-
-            const athkar = ["«لَا يَزَالُ لِسَانُكَ رَطْبًا مِنْ ذِكْرِ اللهِ»", "«أَحَبُّ الْكَلامِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ..»", "«مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا»"];
-            let aIdx = 0;
-            setInterval(() => {
-                const el = document.getElementById('footText');
-                if(el){
-                    el.style.opacity = 0;
-                    setTimeout(() => { aIdx = (aIdx + 1) % athkar.length; el.innerText = athkar[aIdx]; el.style.opacity = 1; }, 500);
-                }
-            }, 5000);
         }
 
         function toggle() { const a = document.getElementById('audioSrc'); a.paused ? a.play() : a.pause(); }
-
         function copyText(el) {
             const text = el.innerText.replace(/[\n\r]+/g, ' ').trim();
             navigator.clipboard.writeText(text).then(() => {
@@ -486,7 +667,6 @@
                 setTimeout(() => { toast.className = ""; }, 2000);
             });
         }
-
         function filterDua() {
             const input = document.getElementById('searchDua').value.toLowerCase();
             const sections = document.querySelectorAll('#mBody .m-section');
@@ -495,23 +675,6 @@
                 sec.style.display = text.includes(input) ? "block" : "none";
             });
         }
-
-        function showRandomDua() {
-            const duas = [
-                "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.",
-                "يا مقلب القلوب ثبت قلبي على دينك.",
-                "اللهم إنك عفو كريم تحب العفو فاعفُ عني.",
-                "اللهم آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",
-                "سبحان الله وبحمده، سبحان الله العظيم.",
-                "لا إله إلا أنت سبحانك إني كنت من الظالمين.",
-                "اللهم صل وسلم وبارك على نبينا محمد."
-            ];
-            const randomDua = duas[Math.floor(Math.random() * duas.length)];
-            document.getElementById('mTitle').innerText = "بشائر اليوم ✨";
-            document.getElementById('mBody').innerHTML = `<div class="m-section" onclick="copyText(this)" style="text-align:center; padding:30px; font-size:1.2rem; color:var(--burgundy); border-right:none; border:1px dashed var(--gold);">"${randomDua}"<br><br><small style="color:var(--dark-green); font-size:0.7rem;">(اضغط على النص لنسخه)</small></div>`;
-            document.getElementById('infoModal').style.display = 'flex';
-        }
-
         function openGoalsModal() {
             document.getElementById('mTitle').innerHTML = '🗓️ معسكر التأهيل لرمضان (شعبان) <span id="goalPerc">0%</span>';
             document.getElementById('mBody').innerHTML = `
@@ -524,19 +687,16 @@
             loadGoals();
             document.getElementById('infoModal').style.display = 'flex';
         }
-
         function saveGoal() {
             const goals = { g1: document.getElementById('g1').checked, g2: document.getElementById('g2').checked, g3: document.getElementById('g3').checked, g4: document.getElementById('g4').checked };
             localStorage.setItem('ramadanGoals', JSON.stringify(goals));
             updateGoalProgress();
         }
-
         function loadGoals() {
             const goals = JSON.parse(localStorage.getItem('ramadanGoals')) || {};
             ['g1', 'g2', 'g3', 'g4'].forEach(id => { if(goals[id]) document.getElementById(id).checked = true; });
             updateGoalProgress();
         }
-
         function updateGoalProgress() {
             const checks = ['g1', 'g2', 'g3', 'g4'].map(id => document.getElementById(id) ? document.getElementById(id).checked : false);
             const completed = checks.filter(c => c).length;
@@ -557,7 +717,7 @@
                 <div class="m-section"><span class="m-highlight">3 أحوال للصيام في آخر شعبان:</span><br>1. من له عادة كإثنين وخميس: يجوز له الصيام.<br>2. من عليه قضاء فريضة: يجب عليه الصيام ليبرئ ذمته قبل دخول رمضان.<br>3. من صام بنية الاحتياط لرمضان: فهذا منهي عنه شرعاً.</div>
                 <div class="m-section"><span class="m-highlight">لماذا يُكره الصيام قبل رمضان مباشرة؟</span> للفصل بين الفرض والنفل، ولئلا يزداد في صيام رمضان ما ليس منه، وليستقبل المسلم رمضان بقوة ونشاط وشوق للعبادة.</div>` },
                 topic2: { title: "الاستعداد الشامل لرمضان 🌙", body: `<div class="m-section"><span class="m-highlight">1. الاستعداد الإيماني (التخلية والتحلية):</span> ابدأ بتصفية القلب من الشحناء والخصومة، وجدد التوبة الصادقة من جميع الذنوب لتدخل الشهر بقلب أبيض مستعد لاستقبال النفحات.</div>
-                <div class="m-section"><span class="m-highlight">2. الاستعداد العلمي (فقه الصيام):</span> خصص وقتاً لقراءة أحكام الصيام، ومبطلاته، وسننه. المعرفة تزيد من خشوع العبادة وتضمن صحتها، وتجنبك الوقوع في أخطاء شائعة.</div>
+                <div class="m-section"><span class="m-highlight">2. الاستعداد العلمية (فقه الصيام):</span> خصص وقتاً لقراءة أحكام الصيام، ومبطلاته، وسننه. المعرفة تزيد من خشوع العبادة وتضمن صحتها، وتجنبك الوقوع في أخطاء شائعة.</div>
                 <div class="m-section"><span class="m-highlight">3. تهيئة الجسد (تنظيم النوم):</span> حاول تدريجياً تقديم موعد الاستيقاظ ليقترب من وقت السحر، وقلل من استهلاك الكافيين والمنبهات لتجنب الصداع في الأيام الأولى من رمضان.</div>
                 <div class="m-section"><span class="m-highlight">4. جرد الأهداف (خطة العبادة):</span> لا تدخل الشهر بعشوائية. حدد كم ختمة للقرآن؟ ما هي الأذكار التي ستواظب عليها؟ كم مبلغ الصدقة اليومي؟ كتابة الأهداف تزيد من فرص تحقيقها.</div>
                 <div class="m-section"><span class="m-highlight">5. الاستعداد المالي والمنزلي:</span> حاول إنهاء شراء المستلزمات الأساسية قبل دخول رمضان، لتتفرغ تماماً للعبادة ولا تضيع الساعات الفاضلة في الأسواق والزحام.</div>
@@ -571,13 +731,12 @@
                 topic4: { 
                     title: "جوامع الدعاء من الكتاب والسنة", 
                     body: `<input type="text" id="searchDua" placeholder="بحث سريع في الأدعية..." onkeyup="filterDua()">
-                    <div class="m-section" onclick="copyText(this)"><span class="m-highlight">من القرآن الكريم:</span> 
-                    • {رَبَّنا آتِنا فِي الدُّنيا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنا عَذابَ النّارِ}.</div>
-                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ}.</div>
-                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ}.</div>
-                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ}.</div>
+                    <div class="m-section" onclick="copyText(this)"><span class="m-highlight">من القرآن الكريم:</span> • {رَبَّنا آتِنا فِي الدُّنيا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنا عَذابَ النّارِ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تُأَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تُزِغْ قُلُوبَنَا بعد هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النّارِ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا آمَنَّا بِمَا أَنزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ}.</div>
-                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ * رَبَّنَا وَآتِنَا مَا وَعَدتَّنا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوفَّنَا مَعَ الْأَبْرَارِ * رَبَّنَا وَآتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنا ظَلَمنا أَنفُسَنا وَإِن لَم تَغفِر لَنا وَتَرحَمنا لَنَكونَنَّ مِنَ الخاسِرينَ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ}.</div>
@@ -590,14 +749,12 @@
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأنتَ خَيْرُ الرَّاحِمِينَ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا هَبْ لَنَا مِنْ أَزْواجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا}.</div>
-                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ}.</div>
+                    <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبَنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ * رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا ۖ إِنَّكَ أَنتَ الْعَزِيزُ الْحَكِيمُ}.</div>
                     <div class="m-section" onclick="copyText(this)"> • {رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَل لِّي مِن لَّدُنكَ سلطانًا نَّصيرًا}.</div>
-                    
-                    <div class="m-section" onclick="copyText(this)"><span class="m-highlight">من السنة النبوية:</span> 
-                    • اللهمَّ أحسِنْ عاقبتَنا في الأمورِ كلِّها، وأجِرْنا من خِزيِ الدنيا وعذابِ الآخرةِ.</div>
+                    <div class="m-section" onclick="copyText(this)"><span class="m-highlight">من السنة النبوية:</span> • اللهمَّ أحسِنْ عاقبتَنا في الأمورِ كلِّها، وأجِرْنا من خِزيِ الدنيا وعذابِ الآخرةِ.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ أعنِّي على ذِكرك وشُكرك وحُسن عبادتك.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك العفو والعافية في ديني ودنيااي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، واحفظني من بين يديَّ، ومن خلفي، وأعوذ بعظمتك أن أُغتال من تحتي.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنيااي التي فيها معاشي، وأصلح لي آخرتي التي إليها معادي، واجعل الحياة زيادة لي في كل خير والموت راحة لي من كل شر.</div>
@@ -619,10 +776,10 @@
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ متعني بما رزقتني، وبارك لي فيه، واخلف على كل غائبة لي بخير.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ انفعني بما علمتني، وعلمني ما ينفعني، وارزقني علماً ينفعني.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك من الخير كله عاجله وآجله، ما علمت منه وما لم أعلم، وأعوذ بك من الشر عاجله وآجله، ما علمت منه وما لم أعلم.</div>
-                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك الجنة وما قرب إليها من قول أو عمل، وأعوذ بك من النار وما قرب إليها من قول أو عمل، وأسألك من خير ما سألك عبدك ورسولك محمد، وأسألك ما قضيت لي من أمر أن تجعل عاقبته رشداً.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك الجنة وما قرب إليها من قول أو عمل، وأسألك من خير ما سألك عبدك ورسولك محمد، وأسألك ما قضيت لي من أمر أن تجعل عاقبته رشداً.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ إني أسألك صحة في إيمان، وإيماناً في حسن خلق، ونجاحاً يتبعه فلاح، ورحمة منك وعافية ومغفرة منك ورضواناً.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ أنت الأول لا شيء قبلك، وأنت الآخر لا شيء بعدك، أعوذ بك من شر كل دابة ناصيتها بيدك، وأعوذ بك من الإثم والكسل، ومن عذاب القبر، ومن فتنة الغنى، ومن فتنة الفقر، وأعوذ بك من المأثم والمغرم.</div>
-                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ نقِّ قلبي من الخطايا كما نقيت الثوب الأبيض من الدنس، اللهم باعد بيني وبين خطيئتي كما باعدت بين المشرق والمغرب.</div>
+                    <div class="m-section" onclick="copyText(this)"> • اللهمَّ نقِّ قلبي من الخطايا كما نقيت الثوب الأبيض من الدنس, اللهم باعد بيني وبين خطيئتي كما باعدت بين المشرق والمغرب.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ بعلمك الغيب، وقدرتك على الخلق، أحيني ما علمت الحياة خيراً لي، وتوفني إذا علمت الوفاة خيراً لي.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ وأسألك خشيتك في الغيب والشهادة، وأسألك كلمة الحق في الغضب والرضى، وأسألك القصد في الفقر والغنى، وأسألك نعيماً لا ينفد، وأسألك قرة عين لا تنقطع، وأسألك الرضا بعد القضاء، وأسألك برد العيش بعد الموت، وأسألك لذة النظر إلى وجهك، والشوق إلى لقائك.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ زينا بزينة الإيمان، واجعلنا هداة مهتدين.</div>
@@ -641,33 +798,10 @@
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ اجعل في قلبي نوراً، وفي سمعي نوراً، وفي بصري نوراً، وعن يميني نوراً، وعن شمالي نوراً، ومن فوقي نوراً، ومن تحتي نوراً، واجعلني نوراً.</div>
                     <div class="m-section" onclick="copyText(this)"> • اللهمَّ انفعني وانفع بي واجعلني مباركاً أينما كنت.</div>` 
                 },
-                fiqh1: { 
-                    title: "أركان الصيام الأساسية 📜", 
-                    body: `<div class="m-section"><span class="m-highlight">1. النية:</span> محلها القلب, ويجب تبييتها من الليل في صيام الفرض (رمضان)، لقوله ﷺ: «مَنْ لَمْ يُبَيِّتْ الصِّيَامَ قَبْلَ الْفَجْرِ فَلَا صِيَامَ لَهُ».</div>
-                    <div class="m-section"><span class="m-highlight">2. الإمساك:</span> وهو الكف عن المفطرات (أكل، شرب، جماع) من طلوع الفجر الصادق إلى غروب الشمس.</div>
-                    <div class="m-section"><span class="m-highlight">على من يجب الصيام؟</span> يجب على كل مسلم، بالغ، عاقل، مقيم (غير مسافر)، قادر (غير مريض مرضاً يمنعه)، وخالٍ من الموانع الشرعية كالحيض والنفاس.</div>`
-                },
-                fiqh2: { 
-                    title: "مبطلات الصوم (مفسداته) ⚠️", 
-                    body: `<div class="m-section"><span class="m-highlight">1. الأكل والشرب عمداً:</span> أما من أكل أو شرب ناسياً فصومه صحيح وليتم صومه.</div>
-                    <div class="m-section"><span class="m-highlight">2. القيء عمداً:</span> من ذرعه القيء (غصباً عنه) فلا قضاء عليه، ومن استقاء عمداً فليقضِ.</div>
-                    <div class="m-section"><span class="m-highlight">3. المفطرات المعاصرة:</span> كالإبر المغذية التي تقوم مقام الطعام، أما إبر العضل والوريد غير المغذية فلا تفطر عند جمهور العلماء.</div>
-                    <div class="m-section"><span class="m-highlight">4. خروج دم الحيض والنفاس:</span> ولو قبل الغروب بلحظة، ويجب عليها القضاء.</div>`
-                },
-                fiqh3: { 
-                    title: "سنن الصيام المستحبة ✨", 
-                    body: `<div class="m-section"><span class="m-highlight">1. تعجيل الفطر:</span> لقوله ﷺ: «لا يزال الناس بخير ما عجلوا الفطر». والسنة أن يفطر على رطبات، فإن لم يجد فتمرات، فإن لم يجد حسى حسوات من ماء.</div>
-                    <div class="m-section"><span class="m-highlight">2. تأخير السحور:</span> ليكون قريباً من وقت الفجر، وفي السحور بركة عظيمة.</div>
-                    <div class="m-section"><span class="m-highlight">3. الدعاء عند الإفطار:</span> «ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله».</div>
-                    <div class="m-section"><span class="m-highlight">4. كثرة الجود وتلاوة القرآن:</span> كما كان يفعل النبي ﷺ في رمضان.</div>`
-                },
-                fiqh4: { 
-                    title: "آداب الصائم وجوهره 💎", 
-                    body: `<div class="m-section"><span class="m-highlight">حفظ الجوارح:</span> الصيام ليس عن الطعام فقط، بل صيام اللسان عن الغيبة والنمور، والعين عن الحرام.</div>
-                    <div class="m-section"><span class="m-highlight">الصبر على الأذى:</span> إذا سابّه أحد أو شاتمه فليقل "إني صائم.. إني صائم".</div>
-                    <div class="m-section"><span class="m-highlight">الاجتهاد في العشر الأواخر:</span> طلباً لليلة القدر التي هي خير من ألف شهر.</div>
-                    <div class="m-section"><span class="m-highlight">إطعام الطعام:</span> وتفطير الصائمين، فمن فطر صائماً كان له مثل أجره غير أنه لا ينقص من أجر الصائم شيئاً.</div>`
-                }
+                fiqh1: { title: "أركان الصيام الأساسية 📜", body: `<div class="m-section"><span class="m-highlight">1. النية:</span> محلها القلب, ويجب تبييتها من الليل في صيام الفرض (رمضان)، لقوله ﷺ: «مَنْ لَمْ يُبَيِّتْ الصِّيَامَ قَبْلَ الْفَجْرِ فَلَا صِيَامَ لَهُ».</div><div class="m-section"><span class="m-highlight">2. الإمساك:</span> وهو الكف عن المفطرات (أكل، شرب، جماع) من طلوع الفجر الصادق إلى غروب الشمس.</div><div class="m-section"><span class="m-highlight">على من يجب الصيام?</span> يجب على كل مسلم، بالغ، عاقل، مقيم (غير مسافر)، قادر (غير مريض مرضاً يمنعه)، وخالٍ من الموانع الشرعية كالحيض والنفاس.</div>` },
+                fiqh2: { title: "مبطلات الصوم (مفسداته) ⚠️", body: `<div class="m-section"><span class="m-highlight">1. الأكل والشرب عمداً:</span> أما من أكل أو شرب ناسياً فصومه صحيح وليتم صومه.</div><div class="m-section"><span class="m-highlight">2. القيء عمداً:</span> من ذرعه القيء (غصباً عنه) فلا قضاء عليه، ومن استقاء عمداً فليقضِ.</div><div class="m-section"><span class="m-highlight">3. المفطرات المعاصرة:</span> كالإبر المغذية التي تقوم مقام الطعام، أما إبر العضل والوريد غير المغذية فلا تفطر عند جمهور العلماء.</div><div class="m-section"><span class="m-highlight">4. خروج دم الحيض والنفاس:</span> ولو قبل الغروب بلحظة، ويجب عليها القضاء.</div>` },
+                fiqh3: { title: "سنن الصيام المستحبة ✨", body: `<div class="m-section"><span class="m-highlight">1. تعجيل الفطر:</span> لقوله ﷺ: «لا يزال الناس بخير ما عجلوا الفطر». والسنة أن يفطر على رطبات، فإن لم يجد فتمرات، فإن لم يجد حسى حسوات من ماء.</div><div class="m-section"><span class="m-highlight">2. تأخير السحور:</span> ليكون قريباً من وقت الفجر، وفي السحور بركة عظيمة.</div><div class="m-section"><span class="m-highlight">3. الدعاء عند الإفطار:</span> «ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله».</div><div class="m-section"><span class="m-highlight">4. كثرة الجود وتلاوة القرآن:</span> كما كان يفعل النبي ﷺ في رمضان.</div>` },
+                fiqh4: { title: "آداب الصائم وجوهره 💎", body: `<div class="m-section"><span class="m-highlight">حفظ الجوارح:</span> الصيام ليس عن الطعام فقط، بل صيام اللسان عن الغيبة والنمور، والعين عن الحرام.</div><div class="m-section"><span class="m-highlight">الصبر على الأذى:</span> إذا سابّه أحد أو شاتمه فليقل "إني صائم.. إني صائم".</div><div class="m-section"><span class="m-highlight">الاجتهاد في العشر الأواخر:</span> طلباً لليلة القدر التي هي خير من ألف شهر.</div><div class="m-section"><span class="m-highlight">إطعام الطعام:</span> وتفطير الصائمين، فمن فطر صائماً كان له مثل أجره غير أنه لا ينقص من أجر الصائم شيئاً.</div>` }
             };
             document.getElementById('mTitle').innerText = content[id].title;
             const mBody = document.getElementById('mBody');
