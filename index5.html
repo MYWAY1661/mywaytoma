@@ -19,7 +19,8 @@
             --emerald-dark: #0a231e;
             --emerald-glow: rgba(46, 204, 113, 0.15);
             --live-green: #22ff22;
-            --bead-orange: #d35400; /* الطبقة البرتقالية */
+            --bead-orange: #d35400; 
+            --signal-green: #39FF14; 
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -36,9 +37,20 @@
             perspective: 1200px;
             overflow-x: hidden;
             overflow-y: auto;
+            scroll-behavior: smooth;
+            transition: background 0.3s;
         }
 
         body.modal-open { overflow: hidden; height: 100vh; position: fixed; width: 100%; }
+
+        .celebrate-flash {
+            animation: flashAnim 0.6s ease-out;
+        }
+        @keyframes flashAnim {
+            0% { background-color: var(--bg-black); }
+            50% { background-color: rgba(212, 175, 55, 0.1); }
+            100% { background-color: var(--bg-black); }
+        }
 
         .info-btn-3d {
             position: fixed; top: 15px; left: 15px;
@@ -88,13 +100,26 @@
         @keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
         .modal-header { padding: 15px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); text-align: center; }
-
         .scrollable-area { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; }
-
         .modal-footer { padding: 10px; background: rgba(212, 175, 55, 0.05); }
 
-        .guide-bead-icon { width: 60px; height: 60px; background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold)); border-radius: 50%; margin: 0 auto 15px; border: 3px solid #5c430d; box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .confirm-card-3d {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(128, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transform: translateZ(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .confirm-btns-row { display: flex; gap: 10px; margin-top: 20px; justify-content: center; }
+        .btn-confirm { flex: 1; padding: 12px; border-radius: 12px; font-weight: 900; font-family: 'Cairo'; border: none; cursor: pointer; transition: 0.2s; }
+        .btn-yes { background: var(--maroon); color: white; box-shadow: 0 4px 0 #500000; }
+        .btn-yes:active { transform: translateY(2px); box-shadow: 0 2px 0 #500000; }
+        .btn-no { background: #333; color: white; box-shadow: 0 4px 0 #111; }
+        .btn-no:active { transform: translateY(2px); box-shadow: 0 2px 0 #111; }
 
+        .guide-bead-icon { width: 60px; height: 60px; background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold)); border-radius: 50%; margin: 0 auto 15px; border: 3px solid #5c430d; box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
         .guide-item { margin-bottom: 20px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 15px; border-right: 3px solid var(--gold); }
         .guide-item span { color: var(--gold-light); font-weight: 900; font-size: 0.9rem; display: block; margin-bottom: 5px; }
         .guide-item p { color: #bbb; font-size: 0.8rem; line-height: 1.5; }
@@ -112,17 +137,7 @@
             border: 1px solid rgba(212, 175, 55, 0.1);
         }
         .global-stats-inner h5 { color: #888; font-size: 0.65rem; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
-        
-        .stat-value-live { 
-            font-size: 1.3rem; 
-            font-weight: 900; 
-            color: var(--live-green); 
-            text-shadow: 0 0 10px rgba(34, 255, 34, 0.5);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            animation: pulseGlow 2s infinite;
-        }
+        .stat-value-live { font-size: 1.3rem; font-weight: 900; color: var(--live-green); text-shadow: 0 0 10px rgba(34, 255, 34, 0.5); display: flex; align-items: center; gap: 8px; animation: pulseGlow 2s infinite; }
 
         @keyframes pulseGlow {
             0% { opacity: 0.8; text-shadow: 0 0 5px rgba(34, 255, 34, 0.3); }
@@ -132,7 +147,6 @@
 
         .treasures-section { width: 100%; max-width: 400px; margin-bottom: 30px; }
         .section-tag { color: var(--gold); font-size: 0.8rem; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-        
         .hisn-main-card { background: linear-gradient(145deg, #111, #050505); border: 2px solid var(--gold); border-radius: 25px; padding: 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         .hisn-main-card:active { transform: scale(0.98); }
         .hisn-text h4 { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 4px; }
@@ -159,61 +173,72 @@
             background: radial-gradient(circle at 35% 35%, var(--bead-orange), #222, #000); 
             border-radius: 50%; border: 4px solid var(--gold); 
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            transition: transform 0.1s; transform: translateZ(30px); cursor: pointer; 
-            z-index: 2; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.8); 
+            transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            transform: translateZ(30px); cursor: pointer; 
+            z-index: 2; position: relative; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset -5px -5px 15px rgba(0,0,0,0.5); 
         }
-        .bead-3d:active { transform: translateZ(10px) scale(0.95); }
+        .bead-3d:active { 
+            transform: translateZ(10px) scale(0.92); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.9);
+        }
 
-        #counter { font-size: 2.8rem; font-weight: 900; color: var(--gold); line-height: 1; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+        .bead-win-glow {
+            animation: winGlow 0.8s ease-out;
+        }
+        @keyframes winGlow {
+            0% { box-shadow: 0 0 0px var(--gold); }
+            50% { box-shadow: 0 0 50px var(--gold-light), 0 0 80px rgba(212, 175, 55, 0.4); transform: translateZ(40px) scale(1.05); }
+            100% { box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        }
+
+        #counter { font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; text-shadow: 0 4px 10px rgba(0,0,0,0.8); transition: font-size 0.3s ease; }
+
+        .action-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 15px auto; width: 100%; max-width: 290px; }
+        .fan-wrapper { position: relative; flex: 1.2; height: 42px; }
+        .fan-btn-main {
+            background: var(--signal-green);
+            border: 2px solid #28a745; color: #000;
+            width: 100%; height: 100%; border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900; font-size: 0.75rem; cursor: pointer;
+            position: relative; z-index: 10; box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .session-info-box {
+            flex: 1; height: 42px; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--gold); border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.75rem; font-weight: 900; color: var(--gold);
+        }
+
+        .fan-list {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 5px; opacity: 0; visibility: hidden;
+            transition: 0.4s ease; z-index: 5;
+        }
+        .fan-active .fan-list { top: -45px; opacity: 1; visibility: visible; }
+        .fan-item { background: #111; border: 1px solid var(--gold); color: white; padding: 5px 10px; border-radius: 12px; font-size: 0.65rem; font-weight: 900; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+
         .dhikr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
         .opt-btn { background: var(--glass); border: 1px solid rgba(212, 175, 55, 0.3); color: #eee; padding: 8px 4px; border-radius: 12px; font-size: 0.7rem; font-family: 'Cairo'; cursor: pointer; }
         
-        .chat-section { 
-            width: 100%; 
-            max-width: 400px; 
-            background: linear-gradient(145deg, var(--emerald-dark), #050505); 
-            border-radius: 35px; 
-            padding: 0 0 20px 0; 
-            border: 1px solid rgba(46, 204, 113, 0.3); 
-            margin-bottom: 50px; 
-            box-shadow: 0 15px 40px rgba(0,0,0,0.8); 
-            overflow: hidden; 
-        }
-
-        .chat-header-area { 
-            background: linear-gradient(135deg, #d35400, #e67e22); 
-            padding: 18px; 
-            text-align: center;
-            border-bottom: 2px solid rgba(255,255,255,0.1);
-        }
-
+        .chat-section { width: 100%; max-width: 400px; background: linear-gradient(145deg, var(--emerald-dark), #050505); border-radius: 35px; padding: 0 0 20px 0; border: 1px solid rgba(46, 204, 113, 0.3); margin-bottom: 50px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); overflow: hidden; }
+        .chat-header-area { background: linear-gradient(135deg, #d35400, #e67e22); padding: 18px; text-align: center; border-bottom: 2px solid rgba(255,255,255,0.1); }
         #chat-box { height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 15px 15px; }
         .chat-inputs { padding: 0 15px; }
-
-        .msg-card-3d { 
-            background: rgba(255, 255, 255, 0.04); 
-            border-right: 4px solid #2ecc71; 
-            padding: 8px 12px; 
-            border-radius: 12px; 
-            position: relative;
-        }
+        .msg-card-3d { background: rgba(255, 255, 255, 0.04); border-right: 4px solid #2ecc71; padding: 8px 12px; border-radius: 12px; position: relative; }
         .msg-user { font-size: 0.65rem; font-weight: 900; color: #2ecc71; margin-bottom: 3px; }
         .msg-text { font-size: 0.8rem; color: #ffffff; line-height: 1.4; }
-        
         .live-dot { width: 9px; height: 9px; background: var(--live-green); border-radius: 50%; box-shadow: 0 0 12px var(--live-green); animation: blink 1.5s infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
         .admin-panel-btn { background: #c0392b; color: white; border: none; padding: 12px; border-radius: 10px; width: 100%; margin-top: 10px; font-weight: bold; }
-        
-        /* زر الحذف الفردي */
-        .del-msg-btn { 
-            display: none; position: absolute; left: 10px; top: 50%; 
-            transform: translateY(-50%); background: #c0392b; border: none; 
-            color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; cursor: pointer;
-        }
+        .del-msg-btn { display: none; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: #c0392b; border: none; color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; cursor: pointer; }
     </style>
 </head>
-<body id="main-body">
+<body id="main-body" onmousedown="forceVibrationAccess()" ontouchstart="forceVibrationAccess()">
 
     <button class="info-btn-3d" onclick="toggleModal('guide')">❓ الإرشادات</button>
     <div class="user-rank-3d" id="current-rank" oncontextmenu="return false;">الرتبة: ✨ ذاكر</div>
@@ -246,7 +271,19 @@
         <div id="active-dhikr" style="color:var(--gold); font-weight:900; font-size:1.1rem; height: 1.5rem;">سبحان الله</div>
         <div class="target-circle-container">
             <svg class="svg-ring" width="160" height="160"><circle class="ring-bg" cx="80" cy="80" r="70"></circle><circle class="ring-fill" id="target-ring" cx="80" cy="80" r="70"></circle></svg>
-            <div class="bead-3d" id="main-bead" onclick="doCount()"><div id="counter">0</div><div id="session-display">هدف: 100 / 0</div></div>
+            <div class="bead-3d" id="main-bead" onpointerdown="doCount()"><div id="counter">0</div></div>
+        </div>
+
+        <div class="action-row">
+            <div class="fan-wrapper" id="fanWrapper">
+                <div class="fan-list">
+                    <div class="fan-item" onclick="shareTo('whatsapp')">واتساب</div>
+                    <div class="fan-item" onclick="shareTo('telegram')">تليجرام</div>
+                    <div class="fan-item" onclick="shareTo('twitter')">X</div>
+                </div>
+                <button class="fan-btn-main" onclick="document.getElementById('fanWrapper').classList.toggle('fan-active')">✨ انشر الخير</button>
+            </div>
+            <div class="session-info-box" id="session-display">هدف: 100 / 0</div>
         </div>
 
         <div class="global-stats-inner">
@@ -281,7 +318,7 @@
         </div>
     </div>
 
-    <div class="chat-section">
+    <div class="chat-section" id="chat-section">
         <div class="chat-header-area">
             <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
                 <div class="live-dot"></div>
@@ -315,17 +352,54 @@
         let totalIman = parseInt(localStorage.getItem('total_iman_points') || 0);
         let sessionTarget = 100, sessionCurrent = 0;
         let isAdminActive = false;
+        let hasUnlockedVibration = false;
+        let lastKnownRankName = "";
 
+        // الرتب السلوكية المعدلة - 12 رتبة للخروج من الإشكال الفقهي
         const ranks = [
-            { l: 10000, n: "💎 صديق", i: "💎" }, { l: 9000, n: "🌟 رباني", i: "🌟" }, { l: 8000, n: "📜 حافظ", i: "📜" },
-            { l: 7000, n: "🕌 ناسك", i: "🕌" }, { l: 6000, n: "🛡️ مؤمن", i: "🛡️" }, { l: 5000, n: "🏹 مجاهد", i: "🏹" },
-            { l: 4000, n: "🕯️ عابد", i: "🕯️" }, { l: 3000, n: "📖 قانت", i: "📖" }, { l: 2000, n: "📿 مخبت", i: "📿" },
-            { l: 1000, n: "👑 ملكي", i: "👑" }, { l: 500, n: "💠 أواب", i: "💠" }, { l: 100, n: "⭐ مثابر", i: "⭐" }, { l: 0, n: "✨ ذاكر", i: "✨" }
+            { l: 10000, n: "💎 رتبة: العطاء المستمر", i: "💎" },
+            { l: 9000, n: "🌟 رتبة: الإنجاز العظيم", i: "🌟" },
+            { l: 8000, n: "📜 رتبة: الهمة العالية", i: "📜" },
+            { l: 7000, n: "🕌 رتبة: الإصرار والمداومة", i: "🕌" },
+            { l: 6000, n: "🛡️ رتبة: الجد والمثابرة", i: "🛡️" },
+            { l: 5000, n: "🏹 رتبة: العزيمة القوية", i: "🏹" },
+            { l: 4000, n: "🕯️ رتبة: السعي الدؤوب", i: "🕯️" },
+            { l: 3000, n: "📖 رتبة: الاجتهاد الواضح", i: "📖" },
+            { l: 2000, n: "📿 رتبة: الخطوات الثابتة", i: "📿" },
+            { l: 1000, n: "👑 رتبة: البداية القوية", i: "👑" },
+            { l: 500, n: "💠 رتبة: الطموح الإيماني", i: "💠" },
+            { l: 100, n: "⭐ رتبة: المثابر الشاب", i: "⭐" },
+            { l: 0, n: "✨ رتبة: الذاكر المبتدئ", i: "✨" }
         ];
 
         function getRank(pts) { return ranks.find(r => (pts || 0) >= r.l) || ranks[ranks.length-1]; }
 
-        // --- نظام الإدارة المحمي ---
+        function shareTo(platform) {
+            const url = "https://mywaytoma.netlify.app/";
+            const text = "قال ﷺ: (أحب الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر). شاركني ذكر الله عبر مسبحة MYWAY العالمية لتكون صدقة جارية لي ولك: ";
+            let shareLink = "";
+            if(platform === 'whatsapp') shareLink = `https://wa.me/?text=${encodeURIComponent(text + url)}`;
+            else if(platform === 'telegram') shareLink = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+            else if(platform === 'twitter') shareLink = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+            window.open(shareLink, '_blank');
+        }
+
+        window.addEventListener('load', () => {
+            lastKnownRankName = getRank(totalIman).n;
+            if(window.location.hash === "#chat-section") {
+                setTimeout(() => { document.getElementById('chat-section').scrollIntoView({ behavior: 'smooth' }); }, 800);
+            }
+        });
+
+        function forceVibrationAccess() {
+            if (!hasUnlockedVibration) {
+                if ("vibrate" in navigator) {
+                    navigator.vibrate(10); 
+                    hasUnlockedVibration = true;
+                }
+            }
+        }
+
         let adminTimer;
         const rankEl = document.getElementById('current-rank');
         rankEl.addEventListener('touchstart', () => adminTimer = setTimeout(checkAdmin, 3000));
@@ -342,22 +416,34 @@
             }
         }
 
-        function toggleModal(type) {
+        function toggleModal(type, data = null) {
             const modal = document.getElementById('appModal');
             const body = document.getElementById('modal-body');
             const title = document.getElementById('modal-title');
             
+            title.style.color = "var(--gold)";
+
             if(type === 'guide') {
                 title.innerText = "دليل المسبحة الذكية 🕋";
                 body.innerHTML = `
                     <div class="guide-bead-icon">📿</div>
                     <div class="guide-item"><span>🔘 الخرزة المركزية</span><p>انقر على الخرزة الكبيرة لزيادة العداد. ستشعر باهتزاز تفاعلي يؤكد تسجيل تسبيحتك، ويتم حفظ تقدمك تلقائياً على جهازك.</p></div>
                     <div class="guide-item"><span>🎯 أهداف الجلسات (100، 500، 1000)</span><p>يمكنك اختيار هدفك المفضل؛ الحلقة الذهبية حول المسبحة ستكتمل تدريجياً مع كل تسبيحة لتخبرك بمدى قربك من إنهاء وردك الحالي.</p></div>
-                    <div class="guide-item"><span>📈 شريط الإيمان والرتب</span><p>كل تسبيحة تزيد من "نقاط إيمانك". تابع الشريط العلوي لتعرف متى ستنتقل للرتبة التالية. هناك 12 رتبة إيمانية متميزة تعكس مثابرتك.</p></div>
+                    <div class="guide-item"><span>📈 شريط الإيمان والرتب</span><p>كل تسبيحة تزيد من "نقاط إيمانك". تابع الشريط العلوي لتعرف متى ستنتقل للرتبة التالية. هناك 12 رتبة سلوكية تشجيعية متميزة تعكس مثابرتك.</p></div>
                     <div class="guide-item"><span>🌍 العداد العالمي وملتقى الذاكرين</span><p>أنت لست وحدك! العداد الأخضر يظهر تسبيحات المسلمين حول العالم في الوقت الفعلي. يمكنك أيضاً كتابة رسالة تشجيعية في الملتقى لتظهر برتبتك وأيقونتك الخاصة.</p></div>
                     <div class="guide-item"><span>🕊️ ميثاق ملتقى الذاكرين</span><p>هذا المكان مخصص للتشجيع على ذكر الله ونشر الأدعية الصالحة. يرجى الالتزام بالكلمة الطيبة والابتعاد عن النقاشات الجانبية أو أي رسائل لا تليق بقدسية المكان لضمان استمرارية الملتقى للجميع.</p></div>
                     <div class="guide-item"><span>✨ الأذكار السريعة وتصفير العداد</span><p>اختر نوع الذكر من القائمة السفلية لتغيير النص الذهبي. كما يمكنك استخدام الزر الأحمر (تصفير العداد) لبدء جلسة جديدة من الصفر دون التأثير على نقاط إيمانك الكلية.</p></div>
                     <div class="guide-item"><span>🛡️ حصن المسلم الكامل</span><p>بالنقر على "كنز المسلم"، ستفتح لك نافذة متكاملة تحتوي على كافة الأذكار والأدعية من كتاب حصن المسلم والرقية الشرعية.</p></div>
+                `;
+            } else if(type === 'rankUp') {
+                title.innerText = "اجتهاد مبارك! 🎉";
+                body.innerHTML = `
+                    <div style="text-align:center; padding:20px;">
+                        <div style="font-size:4.5rem; margin-bottom:15px;">${data.i}</div>
+                        <h2 style="color:var(--gold-light); margin-bottom:10px;">وصلت إلى ${data.n}</h2>
+                        <p style="color:#eee; line-height:1.6;">ما شاء الله! رتبة تشجيعية تعكس كثرة ذكرك لله. استمر في هذا الطريق المبارك.</p>
+                        <p style="color:#888; font-size:0.75rem; margin-top:10px;">* رتب رمزية للتحفيز ولا تصف حقيقة ما في القلوب.</p>
+                    </div>
                 `;
             } else if(type === 'hisn') {
                 title.innerText = "حصن المسلم الكامل";
@@ -370,8 +456,20 @@
                         <input type="number" id="manualGlobal" style="width:100%; background:#222; border:1px solid var(--gold); color:white; padding:10px; border-radius:8px;">
                         <button class="admin-panel-btn" onclick="db.ref('global_counter').set(parseInt(document.getElementById('manualGlobal').value)); alert('تم التحديث');">تحديث العداد</button>
                         <hr style="margin:20px 0; opacity:0.1;">
-                        <p style="font-size:0.7rem; color:var(--gold);">* عند تفعيل وضع الإدارة، ستظهر أزرار حذف (🗑️) بجانب كل رسالة في الملتقى بالأسفل للحذف الفردي.</p>
                         <button class="admin-panel-btn" style="background:#800000; margin-top:20px;" onclick="if(confirm('مسح كل الرسائل؟')) { db.ref('messages').remove(); alert('تم مسح الأرشيف'); }">مسح كل الرسائل (أرشيف كامل)</button>
+                    </div>
+                `;
+            } else if(type === 'confirmReset') {
+                title.innerText = "تصفير عداد الجلسة";
+                title.style.color = "var(--maroon)";
+                body.innerHTML = `
+                    <div class="confirm-card-3d">
+                        <p style="color:#eee; font-size:0.9rem; margin-bottom:8px;">هل أنت متأكد من تصفير العداد؟</p>
+                        <p style="color:var(--gold); font-size:0.75rem;">لن تتأثر رتبتك أو إجمالي نقاط تقدمك.</p>
+                        <div class="confirm-btns-row">
+                            <button class="btn-confirm btn-yes" onclick="executeReset()">تصفير الآن</button>
+                            <button class="btn-confirm btn-no" onclick="closeAllModals()">تراجع</button>
+                        </div>
                     </div>
                 `;
             }
@@ -389,8 +487,15 @@
             document.getElementById('counter').innerText = count;
             document.getElementById('session-display').innerText = `هدف: ${sessionTarget} / ${sessionCurrent}`;
             document.getElementById('target-ring').style.strokeDashoffset = 440 - (Math.min(sessionCurrent / sessionTarget, 1) * 440);
+            
             const r = getRank(totalIman);
-            document.getElementById('current-rank').innerText = "الرتبة: " + r.n;
+            document.getElementById('current-rank').innerText = r.n;
+
+            if (lastKnownRankName !== "" && r.n !== lastKnownRankName) {
+                toggleModal('rankUp', r);
+            }
+            lastKnownRankName = r.n;
+
             let nextLimit = 10000, currentBase = 0;
             for(let i=ranks.length-1; i>=0; i--) { if(totalIman < ranks[i].l) { nextLimit = ranks[i].l; currentBase = (ranks[i+1]) ? ranks[i+1].l : 0; break; } }
             const prog = Math.min(((totalIman - currentBase) / (nextLimit - currentBase)) * 100, 100);
@@ -398,31 +503,69 @@
             document.getElementById('rank-percent').innerText = Math.floor(prog) + "%";
         }
 
+        function triggerVibration(isComplete) {
+            if ("vibrate" in navigator) {
+                try {
+                    if (isComplete) {
+                        navigator.vibrate([300, 100, 300, 100, 300]); 
+                    } else {
+                        navigator.vibrate(60); 
+                    }
+                } catch (e) { console.log("Vibration blocked"); }
+            }
+        }
+
+        function celebrateGoal() {
+            const body = document.getElementById('main-body');
+            const bead = document.getElementById('main-bead');
+            
+            body.classList.add('celebrate-flash');
+            bead.classList.add('bead-win-glow');
+            
+            setTimeout(() => {
+                body.classList.remove('celebrate-flash');
+                bead.classList.remove('bead-win-glow');
+            }, 800);
+        }
+
+        let isThrottled = false;
         function doCount() {
+            if (isThrottled) return;
+            isThrottled = true;
+            setTimeout(() => isThrottled = false, 80);
+
             count++; totalIman++; sessionCurrent++;
             localStorage.setItem('user_count', count); localStorage.setItem('total_iman_points', totalIman);
-            if (navigator.vibrate) {
-                if (sessionCurrent >= sessionTarget) { navigator.vibrate([100, 50, 100]); sessionCurrent = 0; } 
-                else { navigator.vibrate(35); }
+            
+            if (sessionCurrent >= sessionTarget) {
+                triggerVibration(true);
+                celebrateGoal();
+                sessionCurrent = 0;
+            } else {
+                triggerVibration(false);
             }
+            
             updateUI(); 
             db.ref('global_counter').transaction(c => (c || 0) + 1);
         }
 
         function setDhikr(t) { document.getElementById('active-dhikr').innerText = t; }
         function setSessionTarget(t) { sessionTarget = t; sessionCurrent = 0; document.querySelectorAll('.session-btn').forEach(b => b.classList.toggle('active', b.innerText == t)); updateUI(); }
-        function resetCount() { if(confirm("تصفير العداد؟")) { count = 0; sessionCurrent = 0; updateUI(); } }
+        
+        function resetCount() { toggleModal('confirmReset'); }
+        
+        function executeReset() {
+            count = 0; sessionCurrent = 0;
+            localStorage.setItem('user_count', count);
+            updateUI(); closeAllModals();
+        }
 
         function sendMsg() {
             const n = document.getElementById('uName').value, m = document.getElementById('uMsg').value;
             if(n && m) { db.ref('messages').push({ username: n, message: m, points: totalIman }); document.getElementById('uMsg').value = ''; }
         }
 
-        function deleteSingleMsg(key) {
-            if(confirm("هل تريد حذف هذه الرسالة؟")) {
-                db.ref('messages').child(key).remove();
-            }
-        }
+        function deleteSingleMsg(key) { if(confirm("هل تريد حذف هذه الرسالة؟")) { db.ref('messages').child(key).remove(); } }
 
         db.ref('global_counter').on('value', snap => {
             document.getElementById('global-counter-display').innerText = (snap.val() || 0).toLocaleString();
