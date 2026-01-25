@@ -60,11 +60,12 @@
             cursor: pointer; box-shadow: var(--3d-shadow);
         }
 
+        /* تم تصغير زر الرتبة هنا */
         .user-rank-3d {
             position: fixed; top: 15px; right: 15px;
             background: rgba(20, 20, 20, 0.9); color: var(--gold);
-            padding: 5px 12px; border-radius: 12px;
-            font-weight: 900; font-size: 0.75rem; border: 1px solid var(--gold); z-index: 100;
+            padding: 4px 10px; border-radius: 10px;
+            font-weight: 800; font-size: 0.65rem; border: 1px solid var(--gold); z-index: 100;
             box-shadow: var(--3d-shadow);
             user-select: none;
         }
@@ -177,6 +178,9 @@
             transform: translateZ(30px); cursor: pointer; 
             z-index: 2; position: relative; 
             box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset -5px -5px 15px rgba(0,0,0,0.5); 
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
         .bead-3d:active { 
             transform: translateZ(10px) scale(0.92); 
@@ -271,7 +275,7 @@
         <div id="active-dhikr" style="color:var(--gold); font-weight:900; font-size:1.1rem; height: 1.5rem;">سبحان الله</div>
         <div class="target-circle-container">
             <svg class="svg-ring" width="160" height="160"><circle class="ring-bg" cx="80" cy="80" r="70"></circle><circle class="ring-fill" id="target-ring" cx="80" cy="80" r="70"></circle></svg>
-            <div class="bead-3d" id="main-bead" onpointerdown="doCount()"><div id="counter">0</div></div>
+            <div class="bead-3d" id="main-bead" onpointerdown="doCount()" oncontextmenu="return false;"><div id="counter">0</div></div>
         </div>
 
         <div class="action-row">
@@ -355,7 +359,6 @@
         let hasUnlockedVibration = false;
         let lastKnownRankName = "";
 
-        // الرتب السلوكية المعدلة - 12 رتبة للخروج من الإشكال الفقهي
         const ranks = [
             { l: 10000, n: "💎 رتبة: العطاء المستمر", i: "💎" },
             { l: 9000, n: "🌟 رتبة: الإنجاز العظيم", i: "🌟" },
@@ -431,7 +434,6 @@
                     <div class="guide-item"><span>🎯 أهداف الجلسات (100، 500، 1000)</span><p>يمكنك اختيار هدفك المفضل؛ الحلقة الذهبية حول المسبحة ستكتمل تدريجياً مع كل تسبيحة لتخبرك بمدى قربك من إنهاء وردك الحالي.</p></div>
                     <div class="guide-item"><span>📈 شريط الإيمان والرتب</span><p>كل تسبيحة تزيد من "نقاط إيمانك". تابع الشريط العلوي لتعرف متى ستنتقل للرتبة التالية. هناك 12 رتبة سلوكية تشجيعية متميزة تعكس مثابرتك.</p></div>
                     <div class="guide-item"><span>🌍 العداد العالمي وملتقى الذاكرين</span><p>أنت لست وحدك! العداد الأخضر يظهر تسبيحات المسلمين حول العالم في الوقت الفعلي. يمكنك أيضاً كتابة رسالة تشجيعية في الملتقى لتظهر برتبتك وأيقونتك الخاصة.</p></div>
-                    <div class="guide-item"><span>🕊️ ميثاق ملتقى الذاكرين</span><p>هذا المكان مخصص للتشجيع على ذكر الله ونشر الأدعية الصالحة. يرجى الالتزام بالكلمة الطيبة والابتعاد عن النقاشات الجانبية أو أي رسائل لا تليق بقدسية المكان لضمان استمرارية الملتقى للجميع.</p></div>
                     <div class="guide-item"><span>✨ الأذكار السريعة وتصفير العداد</span><p>اختر نوع الذكر من القائمة السفلية لتغيير النص الذهبي. كما يمكنك استخدام الزر الأحمر (تصفير العداد) لبدء جلسة جديدة من الصفر دون التأثير على نقاط إيمانك الكلية.</p></div>
                     <div class="guide-item"><span>🛡️ حصن المسلم الكامل</span><p>بالنقر على "كنز المسلم"، ستفتح لك نافذة متكاملة تحتوي على كافة الأذكار والأدعية من كتاب حصن المسلم والرقية الشرعية.</p></div>
                 `;
@@ -518,10 +520,8 @@
         function celebrateGoal() {
             const body = document.getElementById('main-body');
             const bead = document.getElementById('main-bead');
-            
             body.classList.add('celebrate-flash');
             bead.classList.add('bead-win-glow');
-            
             setTimeout(() => {
                 body.classList.remove('celebrate-flash');
                 bead.classList.remove('bead-win-glow');
