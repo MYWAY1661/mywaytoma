@@ -47,7 +47,6 @@
         .impact-card-title { margin: 0 0 10px 0; color: var(--burgundy); font-size: 1.1rem; font-weight: 900; line-height: 1.4; }
         .card-badge { position: absolute; top: -12px; left: 20px; background: var(--burgundy); color: white; padding: 4px 14px; border-radius: 10px; font-size: 0.75rem; font-weight: bold; }
 
-        /* نافذة المشاركة الجديدة */
         .share-sheet { position: fixed; bottom: 0; left: 0; right: 0; background: var(--ivory); border-radius: 25px 25px 0 0; padding: 25px; transform: translateY(100%); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 4000; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 -10px 30px rgba(0,0,0,0.3); }
         .share-sheet.active { transform: translateY(0); }
         .share-option { display: flex; align-items: center; gap: 15px; background: #f9f9f9; padding: 15px; border-radius: 15px; color: #333; text-decoration: none; font-weight: bold; border: 1px solid #eee; }
@@ -132,7 +131,7 @@
     <div class="share-overlay" id="shareOverlay" onclick="closeShare()"></div>
     <div class="share-sheet" id="shareSheet">
         <h3 style="color:var(--burgundy); text-align:center; margin-top:0;">انشر الأثر عبر:</h3>
-        <a href="#" id="shareWA" target="_blank" class="share-option">🟢 واتسـاب (دعاية للموقع)</a>
+        <a href="#" id="shareWA" class="share-option">🟢 واتسـاب (قنوات وحالات)</a>
         <a href="#" id="shareTG" target="_blank" class="share-option">🔵 تليجـرام</a>
         <a href="#" id="shareTW" target="_blank" class="share-option">⚫ تويتـر (X)</a>
         <button onclick="closeShare()" style="background:var(--gold); border:none; padding:12px; border-radius:10px; font-weight:bold; color:var(--dark-green);">تراجع</button>
@@ -160,6 +159,7 @@
     </div>
 
     <script>
+        // حفظ المادة العلمية كما هي تماماً
         const libraryData = [
             {
                 title: "📖 أخلاقيات حامل الأثر",
@@ -183,7 +183,7 @@
                 title: "🛠️ أدوات التأثير الرقمي",
                 desc: "كيف تسخر التكنولوجيا لخدمة قضايا الأمة.",
                 color: "var(--burgundy)",
-                content: `<h4>ثغر الرقميات</h4><p>في هذا العصر، الهاتف هو منبر، والكود هو رسالة. يجب على المسلم أن يكون قوياً في أدواته.</p><ul><li><b>صناعة المحتوى:</b> اجعل محتواك يحمل قيمة (عِلْمٌ يُنتفع به).</li><li><b>الأمانة الرقمية:</b> تأكد من مصدر كل معلومة تنشرها، فالبصمة الرقمية تبقى أثراً بعدك.</li><li><b>التطوير المستمر:</b> "المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف".</li></ul>`
+                content: `<h4>ثغر الرقميات</h4><p>في هذا العصر, الهاتف هو منبر، والكود هو رسالة. يجب على المسلم أن يكون قوياً في أدواته.</p><ul><li><b>صناعة المحتوى:</b> اجعل محتواك يحمل قيمة (عِلْمٌ يُنتفع به).</li><li><b>الأمانة الرقمية:</b> تأكد من مصدر كل معلومة تنشرها، فالبصمة الرقمية تبقى أثراً بعدك.</li><li><b>التطوير المستمر:</b> "المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف".</li></ul>`
             },
             {
                 title: "🧩 هندسة التفكير",
@@ -218,13 +218,16 @@
 
         function closeReader() { document.getElementById('readerOverlay').style.display = 'none'; document.body.style.overflow = 'auto'; }
 
-        // وظائف المشاركة الجديدة (بدون حذف أي شي)
+        // التحديث الجديد ليدعم المشاركة للقنوات والحالات والدردشات
         function openShare(title, content, author) {
             const myUrl = "https://mywaytoma.netlify.app/";
             const text = `✨ من سجلات منصة "أثر" ✨\n👤 كاتب الأثر: ${author}\n📍 العنوان: ${title}\n📝 المحتوى: "${content}"\n\n🔗 اترك أثرك أنت أيضاً هنا:\n${myUrl}`;
             const enc = encodeURIComponent(text);
             
-            document.getElementById('shareWA').href = `https://api.whatsapp.com/send?text=${enc}`;
+            // استخدام whatsapp://send لفتح واجهة المشاركة الكاملة (تفتح الحالات والقنوات في التطبيق)
+            document.getElementById('shareWA').href = `whatsapp://send?text=${enc}`;
+            
+            // روابط تليجرام وتويتر كما هي
             document.getElementById('shareTG').href = `https://t.me/share/url?url=${myUrl}&text=${enc}`;
             document.getElementById('shareTW').href = `https://twitter.com/intent/tweet?text=${enc}`;
             
@@ -237,7 +240,7 @@
             document.getElementById('shareSheet').classList.remove('active');
         }
 
-        // Firebase
+        // Firebase Setup
         const firebaseConfig = {
             apiKey: "AIzaSyBl2Jm-KH1TXRWZKcdYLaRQ0LAJJXh6VpE",
             authDomain: "mywaysite-86618.firebaseapp.com",
