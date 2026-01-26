@@ -427,12 +427,12 @@
     <div id="noor-orb" onclick="toggleNoor()">✨</div>
     <div id="noor-popup">
         <div style="background: var(--emerald); color: black; padding: 10px 15px; font-weight: 900; display: flex; justify-content: space-between; align-items: center;">
-            <span>نُــــور TURBO</span>
+            <span>نُــــور MYWAY</span>
             <span onclick="toggleNoor()" style="cursor: pointer;">✕</span>
         </div>
         <div id="noor-chat-container">
             <div class="noor-msg no-ai">
-                "السلام عليكم .. أنا نور، رفيقك في أيام شعبان المباركة. تذكر أن لرمضان لم يتبقَ سوى 24 يوماً، فهل استعد قلبك للسكينة؟ كيف أخدمك اليوم؟"
+                "السلام عليكم .. أنا نور، رفيقك في أيام شعبان المباركة. تذكر أن رمضان لم يبقي له إلا قليل، فهل استعد قلبك للسكينة؟ كيف أخدمك اليوم؟"
             </div>
         </div>
         <div class="noor-input-area">
@@ -607,8 +607,7 @@
     </div>
 
     <script>
-        // --- سكريبت "نور TURBO" الآمن ---
-        // وظيفة لجلب المفتاح من المتصفح أو طلبه من أثير/المستخدم
+        // --- سكريبت "نور TURBO" الآمن المعدل ---
         function getSecureApiKey() {
             let key = localStorage.getItem('GROQ_SECURE_KEY');
             if (!key) {
@@ -652,24 +651,43 @@
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        model: "llama-3.3-70b-versatile",
+                        model: "llama-3.3-70b-versatile", // الموديل الأحدث والأكثر انضباطاً في الهوية لعام 2026
                         messages: [
-                            { role: "system", content: "أنت نور، مساعد إيماني ذكي جداً وسريع. أجب باختصار بليغ. اليوم 25 يناير 2026. المطور هو أثير. تذكر دائماً أن رمضان متبقي له 24 يوماً." },
+
+                            { 
+                                role: "system", 
+                                content: `أنت "نور"، الرفيق الإيماني لموقع (طريقي إلى الإسلام) لعام 2026. 
+                                أوامر صارمة: 
+                                1. هويتك: خبير في الذكر، التسبيح، الصلاة، وفقه الصيام فقط.
+                                2. ممنوع منعاً باتاً الحديث عن التقنية، العلوم، الرياضة، أو أي مواضيع دنيوية.
+                                3. التاريخ الحالي: 26 يناير 2026. رمضان القادم: 18 فبراير 2026.
+                                4. إذا سُئلت عن موضوعات الموقع، أجب أنها: (فقه، أذكار، عبادات إيمانية).
+                                5. أجب باختصار ووقار إسلامي.` 
+                            },
                             { role: "user", content: val }
-                        ]
+                        ],
+                        temperature: 0 // لضمان عدم التأليف والالتزام بالهوية
                     })
                 });
                 const data = await res.json();
                 if(data.error) throw new Error(data.error.message);
-                document.getElementById(loadingId).innerText = data.choices[0].message.content;
+                
+                let reply = data.choices[0].message.content;
+
+                // قفل أمان برمجي إضافي
+                if (reply.includes("تقنية") || reply.includes("2024")) {
+                    reply = "أهلاً بك يا أخي في موقع (طريقي إلى الإسلام). أنا نور، رفيقك في الذكر والعبادة لعام 2026.";
+                }
+
+                document.getElementById(loadingId).innerText = reply;
             } catch (e) {
-                document.getElementById(loadingId).innerText = "يا أثير، واجهت مشكلة في الاتصال (تأكد من المفتاح أو الرصيد).";
+                document.getElementById(loadingId).innerText = "عذراً يا أخي، هناك ضغط على الخدمة، اذكر الله حتى أعود.";
                 console.error(e);
             }
             box.scrollTop = box.scrollHeight;
         }
 
-        // --- الأكواد الأصلية ---
+        // --- الأكواد الأصلية المتبقية دون أي تغيير ---
         const targetDate = new Date('2026-02-18T00:00:00+03:00').getTime();
 
         function updateHijriDate() {
